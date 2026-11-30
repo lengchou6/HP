@@ -86,3 +86,92 @@
 
 .dossier-future-figure { max-width: 42rem; margin: .7rem 0; }
 .dossier-future-figure figcaption { color: var(--atlas-caption); }
+
+#a-cast {
+  --cast-portrait-height: 320px;
+  --cast-card: #1b2533;
+  --cast-edge: #344355;
+  --cast-role: #a7d7cf;
+  --cast-secondary: #acb9ca;
+}
+#a-cast .people {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(14px, 1.55vw, 22px);
+  margin-top: 22px;
+}
+#a-cast .people > article {
+  display: grid !important;
+  grid-template-columns: auto minmax(0, 1fr);
+  grid-template-rows: minmax(var(--cast-portrait-height), auto);
+  align-items: start;
+  overflow: hidden;
+  border: 1px solid var(--cast-edge);
+  border-radius: 8px !important;
+  background: var(--cast-card);
+}
+#a-cast .people > article > img {
+  display: block;
+  width: auto;
+  height: var(--cast-portrait-height) !important;
+  max-height: none !important;
+  aspect-ratio: auto !important;
+  object-fit: contain;
+  object-position: left top;
+}
+#a-cast .people > article > img:focus-visible {
+  outline: 2px solid var(--cast-role);
+  outline-offset: -4px;
+}
+#a-cast .people > article > div {
+  min-width: 0;
+  min-height: var(--cast-portrait-height);
+  justify-content: center;
+  display: flex;
+  flex-direction: column;
+  padding: 17px clamp(12px, 1.45vw, 22px) !important;
+}
+#a-cast .cast-role {
+  color: var(--cast-role);
+  font-size: .82rem;
+  line-height: 1.35;
+  letter-spacing: .02em;
+}
+#a-cast .people h3 {
+  color: #f6f1e8;
+  font-size: clamp(1.06rem, 1.49vw, 1.32rem);
+  line-height: 1.28;
+  margin: .35rem 0 .25rem;
+  text-wrap: balance;
+}
+#a-cast .people p {
+  font-size: .93rem;
+  line-height: 1.62;
+  margin: 0;
+}
+#a-cast .people .cast-name-en {
+  color: var(--cast-secondary);
+  font-size: .76rem;
+  letter-spacing: .035em;
+  margin-bottom: .8rem;
+}
+#a-cast .people .relation {
+  color: var(--cast-secondary);
+  margin-top: .85rem;
+  padding-top: .68rem;
+  border-top: 1px solid var(--cast-edge);
+  font-size: .82rem;
+}
+@media (max-width: 1180px) {
+  #a-cast { --cast-portrait-height: 288px; }
+  #a-cast .people { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 720px) {
+  #a-cast { --cast-portrait-height: 258px; }
+  #a-cast .people { grid-template-columns: minmax(0, 1fr); }
+  #a-cast .people > article > div { padding: 13px 15px !important; }
+}
+@media (max-width: 359px) {
+  #a-cast { --cast-portrait-height: 229px; }
+  #a-cast .people p { font-size: .86rem; }
+  #a-cast .people .relation { font-size: .78rem; }
+}
