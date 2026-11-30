@@ -34,3 +34,7 @@
 @media (min-width:1000px) {
   .early-stage .early-ledger:has(> div:nth-child(3):last-child) { grid-template-columns:repeat(3,minmax(0,1fr)); }
 }
+
+.story-detail-image { margin:.65rem 0 .72rem; max-width:56rem; }
+.story-detail-image img { width:100%; height:auto; aspect-ratio:16/9; object-fit:contain; background:var(--mast); border:1px solid var(--line); border-radius:5px; }
+.story-detail-image figcaption { color:var(--muted); font-size:.83rem; margin-top:.36rem; }

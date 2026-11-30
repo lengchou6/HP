@@ -7,9 +7,9 @@
   <title>HP · 维斯珀与长明之城</title>
   <link rel="stylesheet" href="prologue.css?v=3.3">
   <link rel="stylesheet" href="lore-a.css?v=3.4">
-  <link rel="stylesheet" href="systems-a.css?v=3.9.1">
+  <link rel="stylesheet" href="systems-a.css?v=3.9.3">
   <link rel="stylesheet" href="proposal-a.css?v=3.6">
-  <link rel="stylesheet" href="early-flow.css?v=3.8">
+  <link rel="stylesheet" href="early-flow.css?v=3.9.3">
   <script defer src="prologue.js?v=3.7"></script>
 </head>
 <body data-world="a">
@@ -36,7 +36,7 @@
 
   <main data-world-panel="a" id="dir-a">
     <header id="a" class="cover cover-a">
-      <img class="cover-image" src="assets/hp34-a-city.webp" alt="当代魔法都市维斯珀，供能电车开过街心，一家幻境公司在广场试演光构鲸" width="1672" height="941" fetchpriority="high">
+      <img class="cover-image" src="assets/hp393-a-city.webp" alt="当代城市维斯珀，普通电车站旁的铜制供能刻线亮起" width="1672" height="941" fetchpriority="high">
       <div class="cover-copy wrap">
         <p class="kicker">1A · 当代都市魔法</p>
         <h1>维斯珀<br>日常魔法</h1>
@@ -113,6 +113,10 @@
           </article>
           <article class="early-stage">
             <h3>看见术式把人带去了哪里</h3>
+            <figure class="story-detail-image">
+              <img src="assets/hp393-a-calibration.webp" alt="连廊入口的铜片贴住验印，一道导引线穿过装满纸箱的推车下方" width="1672" height="941" loading="lazy" decoding="async">
+              <figcaption>校验片显出正在生效的导引线。卸货处挡住了行人，柱子另一侧有通往同一出口的步道。</figcaption>
+            </figure>
             <p>你把铜片平贴在验印上。一道细光从入口延到班车出口。一辆装满纸箱的手推车转进连廊，刚下班的几个人就停住了。光从车轮下穿过去，人没法跟着走。</p>
             <p>你从柱子另一侧走了几步。那里有一条亮着灯的步道，绕开卸货的位置，最后还是到同一个出口。你指给亚瑟看。</p>
             <p>「货还是照旧。晚班的人从这边绕过去，行不行？先试一班。」</p>
@@ -205,6 +209,7 @@
         <header class="chapter-heading">
           <h2 id="a-systems-title">四个核心玩法包装</h2>
           <p>维斯珀沿用 GOV 的资源经营、伙伴培养、章节探索和关系养成。街区工房准备出勤所需的资源，签约魔法师带着各自的专长去现场，委托结果再回到下一次收取与培养。</p>
+          <a class="action gov-jump" href="#a-gov">查看 14 项 GOV 对照</a>
         </header>
         <div class="package-cards">
           <article><p class="system-name" lang="en">Castle</p><h3>工作室</h3><p>在工房账台按次数收取培养额度与标准供能。魅力产研习券，智力产标准魔力，精神决定可征集多少试作凭证。</p><p>每张凭证消耗 1 标准魔力，代表工房为现场准备的一份执行额度。公共许可由有权签发的人另行核准。</p></article>
@@ -225,6 +230,7 @@
 
         <section class="systems-block" id="a-gov" aria-labelledby="a-gov-title">
           <h3 id="a-gov-title">维斯珀的 14 项玩法包装</h3>
+          <p class="systems-note gov-name-note">GOV 系统的中文名称为便于对照的译名。</p>
           <table class="systems-ledger" role="table" aria-labelledby="a-gov-title">
             <colgroup><col class="package-col"><col class="source-col"><col class="action-col"><col class="result-col"></colgroup>
             <thead role="rowgroup"><tr role="row">
@@ -235,86 +241,86 @@
             </tr></thead>
             <tbody role="rowgroup">
               <tr role="row">
-                <th scope="row" role="rowheader">工作室 <span lang="en">Castle</span></th>
-                <td role="cell" class="gov-original"><span class="systems-mobile-label" aria-hidden="true">GOV 原玩法</span>在城堡按次数收取血液和花蜜，用花蜜征募蝙蝠。血液用于升级守卫，蝙蝠用于推进探索章节。</td>
+                <th scope="row" role="rowheader">工作室</th>
+                <td role="cell" class="gov-original"><span class="systems-mobile-label" aria-hidden="true">GOV 原玩法</span><strong class="gov-system-name">城堡 <span lang="en">Castle</span></strong>在城堡按次数收取血液和花蜜，用花蜜征募蝙蝠。血液用于升级守卫，蝙蝠用于推进探索章节。</td>
                 <td role="cell"><span class="systems-mobile-label" aria-hidden="true">玩家去哪、做什么</span>在工房账台收取培训额度和标准供能，消耗标准魔力征集试作凭证。</td>
                 <td role="cell"><span class="systems-mobile-label" aria-hidden="true">产出和下一步</span>研习券用于伙伴成长，凭证用于街区现场执行。</td>
               </tr>
               <tr role="row">
-                <th scope="row" role="rowheader">签约魔法师 <span lang="en">Wardens</span></th>
-                <td role="cell" class="gov-original"><span class="systems-mobile-label" aria-hidden="true">GOV 原玩法</span>选一名守卫花血液升级，再通过天赋、属性书和晋升继续培养。四维影响产出和探索，出战另看个人战力。</td>
+                <th scope="row" role="rowheader">签约魔法师</th>
+                <td role="cell" class="gov-original"><span class="systems-mobile-label" aria-hidden="true">GOV 原玩法</span><strong class="gov-system-name">守卫 <span lang="en">Wardens</span></strong>选一名守卫花血液升级，再通过天赋、属性书和晋升继续培养。四维影响产出和探索，出战另看个人战力。</td>
                 <td role="cell"><span class="systems-mobile-label" aria-hidden="true">玩家去哪、做什么</span>挑选已签约的伙伴培养，用研习券升级，配合天赋、书籍、突破、光环及羁绊成长。</td>
                 <td role="cell"><span class="systems-mobile-label" aria-hidden="true">产出和下一步</span>四维影响工房收取和普通探索，章末看出战伙伴的个人战力。</td>
               </tr>
               <tr role="row">
-                <th scope="row" role="rowheader">街区实地试作 <span lang="en">Exploration</span></th>
-                <td role="cell" class="gov-original"><span class="systems-mobile-label" aria-hidden="true">GOV 原玩法</span>普通节点消耗蝙蝠，力量影响蝙蝠损耗。章末由守卫挑战首领，推进后获得章节奖励和威望。</td>
+                <th scope="row" role="rowheader">街区实地试作</th>
+                <td role="cell" class="gov-original"><span class="systems-mobile-label" aria-hidden="true">GOV 原玩法</span><strong class="gov-system-name">章节探索 <span lang="en">Explore</span></strong>普通节点消耗蝙蝠，力量影响蝙蝠损耗。章末由守卫挑战首领，推进后获得章节奖励和威望。</td>
                 <td role="cell"><span class="systems-mobile-label" aria-hidden="true">玩家去哪、做什么</span>从工房领单，在普通节点消耗试作凭证并查看现场进展，章末由一位伙伴处理关键难题。</td>
                 <td role="cell"><span class="systems-mobile-label" aria-hidden="true">产出和下一步</span>力量降低普通节点损耗。章节与主线结算回到下一轮培养，现场留下可见的交付结果。</td>
               </tr>
               <tr role="row">
-                <th scope="row" role="rowheader">私人邀约 <span lang="en">Lovers</span></th>
-                <td role="cell" class="gov-original"><span class="systems-mobile-label" aria-hidden="true">GOV 原玩法</span>送礼提亲密或吸引力。亲密解锁血契节点，吸引力影响约会所得羁绊经验。用经验升级血契，增益关联守卫。</td>
+                <th scope="row" role="rowheader">私人邀约</th>
+                <td role="cell" class="gov-original"><span class="systems-mobile-label" aria-hidden="true">GOV 原玩法</span><strong class="gov-system-name">恋人 <span lang="en">Lovers</span></strong>送礼提亲密或吸引力。亲密解锁血契节点，吸引力影响约会所得羁绊经验。用经验升级血契，增益关联守卫。</td>
                 <td role="cell"><span class="systems-mobile-label" aria-hidden="true">玩家去哪、做什么</span>关系开放后，日常赴约有自己的次数。与指定对象的互动从人物页进入。</td>
                 <td role="cell"><span class="systems-mobile-label" aria-hidden="true">产出和下一步</span>约会获得羁绊经验，用于提升对应羁绊，加成进入关联伙伴属性。</td>
               </tr>
               <tr role="row">
-                <th scope="row" role="rowheader">家庭传承 <span lang="en">Children / Marriage</span></th>
-                <td role="cell" class="gov-original"><span class="systems-mobile-label" aria-hidden="true">GOV 原玩法</span>约会可能获得孩子。消耗训练次数或道具将后代养至成年，再与其他玩家的成年子女联姻。成长和联姻为账号提供属性。</td>
+                <th scope="row" role="rowheader">家庭传承</th>
+                <td role="cell" class="gov-original"><span class="systems-mobile-label" aria-hidden="true">GOV 原玩法</span><strong class="gov-system-name">子女与联姻 <span lang="en">Children / Marriage</span></strong>约会可能获得孩子。消耗训练次数或道具将后代养至成年，再与其他玩家的成年子女联姻。成长和联姻为账号提供属性。</td>
                 <td role="cell"><span class="systems-mobile-label" aria-hidden="true">玩家去哪、做什么</span>培养后代至成年，再安排成年联姻。师徒关系在人物剧情中展开。</td>
                 <td role="cell"><span class="systems-mobile-label" aria-hidden="true">产出和下一步</span>后代成长及成年联姻提供账号层的长期属性。</td>
               </tr>
               <tr role="row">
-                <th scope="row" role="rowheader">城市寻访 <span lang="en">Masquerade</span></th>
-                <td role="cell" class="gov-original"><span class="systems-mobile-label" aria-hidden="true">GOV 原玩法</span>消耗寻访体力和幸运值出游。反复偶遇可推进恋人开放，重逢已有恋人可积累亲密，途中也可能获得培养道具。</td>
+                <th scope="row" role="rowheader">城市寻访</th>
+                <td role="cell" class="gov-original"><span class="systems-mobile-label" aria-hidden="true">GOV 原玩法</span><strong class="gov-system-name">变装寻访 <span lang="en">Masquerade</span></strong>消耗寻访体力和幸运值出游。反复偶遇可推进恋人开放，重逢已有恋人可积累亲密，途中也可能获得培养道具。</td>
                 <td role="cell"><span class="systems-mobile-label" aria-hidden="true">玩家去哪、做什么</span>用寻访次数走访城市，可消耗标准魔力补充幸运值。同事、工房同行与创作者也有自己的常去之处。</td>
                 <td role="cell"><span class="systems-mobile-label" aria-hidden="true">产出和下一步</span>邂逅推进人物开放，再遇已开放对象可积累亲密，也可能获得培养道具。</td>
               </tr>
               <tr role="row">
-                <th scope="row" role="rowheader">术式竞技 <span lang="en">Arena</span></th>
-                <td role="cell" class="gov-original"><span class="systems-mobile-label" aria-hidden="true">GOV 原玩法</span>一名出战守卫连续选敌，血量延续到下一场。可用战斗功勋或钻石购买临时增益，按竞技表现结算积分。</td>
+                <th scope="row" role="rowheader">术式竞技</th>
+                <td role="cell" class="gov-original"><span class="systems-mobile-label" aria-hidden="true">GOV 原玩法</span><strong class="gov-system-name">竞技场 <span lang="en">Arena</span></strong>一名出战守卫连续选敌，血量延续到下一场。可用战斗功勋或钻石购买临时增益，按竞技表现结算积分。</td>
                 <td role="cell"><span class="systems-mobile-label" aria-hidden="true">玩家去哪、做什么</span>派签约魔法师参加同行术式对抗，安排竞技技能与临场增益。</td>
                 <td role="cell"><span class="systems-mobile-label" aria-hidden="true">产出和下一步</span>按竞技规则结算属性、技能与增益，体现伙伴在正式对抗中的表现。</td>
               </tr>
               <tr role="row">
-                <th scope="row" role="rowheader">公共术式研究院 <span lang="en">Conclave</span></th>
-                <td role="cell" class="gov-original"><span class="systems-mobile-label" aria-hidden="true">GOV 原玩法</span>用集会旗开桌或到其他玩家桌上选席。花集会点数升级四类印记，为全体守卫和部分属性书提供增益。</td>
+                <th scope="row" role="rowheader">公共术式研究院</th>
+                <td role="cell" class="gov-original"><span class="systems-mobile-label" aria-hidden="true">GOV 原玩法</span><strong class="gov-system-name">集会 <span lang="en">Conclave</span></strong>用集会旗开桌或到其他玩家桌上选席。花集会点数升级四类印记，为全体守卫和部分属性书提供增益。</td>
                 <td role="cell"><span class="systems-mobile-label" aria-hidden="true">玩家去哪、做什么</span>主持术式研讨会，或到同行的会桌选席参加。集会结束结算点数。</td>
                 <td role="cell"><span class="systems-mobile-label" aria-hidden="true">产出和下一步</span>用点数提升四维对应的团队印记，强化全队及相关培养收益。公共许可另由有权机构核发。</td>
               </tr>
               <tr role="row">
-                <th scope="row" role="rowheader">城市使徒 <span lang="en">Familiars</span></th>
-                <td role="cell" class="gov-original"><span class="systems-mobile-label" aria-hidden="true">GOV 原玩法</span>孵化魔宠蛋，用喂养和互动培养个体。可派魔宠做杂务，也可养成并编队，参加魔宠专属模式。</td>
+                <th scope="row" role="rowheader">城市使徒</th>
+                <td role="cell" class="gov-original"><span class="systems-mobile-label" aria-hidden="true">GOV 原玩法</span><strong class="gov-system-name">魔宠 <span lang="en">Familiars</span></strong>孵化魔宠蛋，用喂养和互动培养个体。可派魔宠做杂务，也可养成并编队，参加魔宠专属模式。</td>
                 <td role="cell"><span class="systems-mobile-label" aria-hidden="true">玩家去哪、做什么</span>收集并培养工房使用的小型使徒，在授权范围内安排投递、巡查等日常协作。</td>
                 <td role="cell"><span class="systems-mobile-label" aria-hidden="true">产出和下一步</span>使徒的成长与特性增益伙伴属性。</td>
               </tr>
               <tr role="row">
-                <th scope="row" role="rowheader">行业协会 <span lang="en">Guild</span></th>
-                <td role="cell" class="gov-original"><span class="systems-mobile-label" aria-hidden="true">GOV 原玩法</span>加入公会后进行捐献、任务、公会首领和守卫派遣。完成贡献或协作，获得公会进度和可用于兑换的货币。</td>
+                <th scope="row" role="rowheader">行业协会</th>
+                <td role="cell" class="gov-original"><span class="systems-mobile-label" aria-hidden="true">GOV 原玩法</span><strong class="gov-system-name">公会 <span lang="en">Guild</span></strong>加入公会后进行捐献、任务、公会首领和守卫派遣。完成贡献或协作，获得公会进度和可用于兑换的货币。</td>
                 <td role="cell"><span class="systems-mobile-label" aria-hidden="true">玩家去哪、做什么</span>代表工房向协会贡献物资，参与多个工房协作的街区项目和同行竞赛。</td>
                 <td role="cell"><span class="systems-mobile-label" aria-hidden="true">产出和下一步</span>贡献、协作及竞赛表现进入协会进展并产生对应奖励。</td>
               </tr>
               <tr role="row">
-                <th scope="row" role="rowheader">城市影响力 <span lang="en">Rankings</span></th>
-                <td role="cell" class="gov-original"><span class="systems-mobile-label" aria-hidden="true">GOV 原玩法</span>按活动统计资源消耗、实力增长等指定指标，依名次结算奖励。每期的计分口径随榜单变化。</td>
+                <th scope="row" role="rowheader">城市影响力</th>
+                <td role="cell" class="gov-original"><span class="systems-mobile-label" aria-hidden="true">GOV 原玩法</span><strong class="gov-system-name">限时排行榜 <span lang="en">Rankings</span></strong>按活动统计资源消耗、实力增长等指定指标，依名次结算奖励。每期的计分口径随榜单变化。</td>
                 <td role="cell"><span class="systems-mobile-label" aria-hidden="true">玩家去哪、做什么</span>在城市榜查看当期比什么，按榜期参与对应的成长、资源或关系活动。</td>
                 <td role="cell"><span class="systems-mobile-label" aria-hidden="true">产出和下一步</span>周期榜单记录当期不同类别的表现。</td>
               </tr>
               <tr role="row">
-                <th scope="row" role="rowheader">执照等级 <span lang="en">Lord Level</span></th>
-                <td role="cell" class="gov-original"><span class="systems-mobile-label" aria-hidden="true">GOV 原玩法</span>通过章节、领主事件和任务积累威望，提高领主等级。到达相应等级可开放功能或获得特定守卫。</td>
+                <th scope="row" role="rowheader">执照等级</th>
+                <td role="cell" class="gov-original"><span class="systems-mobile-label" aria-hidden="true">GOV 原玩法</span><strong class="gov-system-name">领主等级 <span lang="en">Lord Level</span></strong>通过章节、领主事件和任务积累威望，提高领主等级。到达相应等级可开放功能或获得特定守卫。</td>
                 <td role="cell"><span class="systems-mobile-label" aria-hidden="true">玩家去哪、做什么</span>依靠任务和章节结算积累威望，提高工房可承接的业务规模。</td>
                 <td role="cell"><span class="systems-mobile-label" aria-hidden="true">产出和下一步</span>影响资源收取次数和部分功能开放。具体公共项目仍需按范围取得许可。</td>
               </tr>
               <tr role="row">
-                <th scope="row" role="rowheader">职业历程 <span lang="en">Main Quest</span></th>
-                <td role="cell" class="gov-original"><span class="systems-mobile-label" aria-hidden="true">GOV 原玩法</span>按主界面任务完成指定章节、收取、培养或其他日常次数。达标后领奖，继续推进后续任务。</td>
+                <th scope="row" role="rowheader">职业历程</th>
+                <td role="cell" class="gov-original"><span class="systems-mobile-label" aria-hidden="true">GOV 原玩法</span><strong class="gov-system-name">主线任务 <span lang="en">Story Missions</span></strong>按主界面任务完成指定章节、收取、培养或其他日常次数。达标后领奖，继续推进后续任务。</td>
                 <td role="cell"><span class="systems-mobile-label" aria-hidden="true">玩家去哪、做什么</span>按职业任务串起收取、培养、出勤、社交和竞技，从协助街区委托走向独立创作。</td>
                 <td role="cell"><span class="systems-mobile-label" aria-hidden="true">产出和下一步</span>阶段奖励支持下一轮成长。首件独立幻境的具体达成条件待定。</td>
               </tr>
               <tr role="row">
-                <th scope="row" role="rowheader">幻境电影节 <span>活动与外观</span></th>
-                <td role="cell" class="gov-original"><span class="systems-mobile-label" aria-hidden="true">GOV 原玩法</span>原作有多种限时活动。按各自规则完成任务或推进活动关卡，获取积分或代币，再兑换材料、外观或领取排行奖励。</td>
+                <th scope="row" role="rowheader">幻境电影节</th>
+                <td role="cell" class="gov-original"><span class="systems-mobile-label" aria-hidden="true">GOV 原玩法</span><strong class="gov-system-name">限时活动与外观奖励</strong>原作有多种限时活动。按各自规则完成任务或推进活动关卡，获取积分或代币，再兑换材料、外观或领取排行奖励。</td>
                 <td role="cell"><span class="systems-mobile-label" aria-hidden="true">玩家去哪、做什么</span>电影节以幻境首映为主题。参与当期活动与限时召集，获取主题外观。</td>
                 <td role="cell"><span class="systems-mobile-label" aria-hidden="true">产出和下一步</span>活动投放外观与养成资源，具体条件按配置核对。</td>
               </tr>
@@ -331,7 +337,7 @@
           <p>玻璃办公楼旁还留着古老学院和家族旧馆。面包店用温存术给刚出炉的面包保温，阳台的风符像一台家电，纸鸢使徒在街区投递。通勤的人照样查站牌、赶末班车、在檐下躲雨。</p>
         </header>
         <figure class="lore-city">
-          <img src="assets/hp34-a-city.webp" alt="维斯珀的电车、术具商铺、玻璃办公楼和古老学院坐落在同一条街上" width="1672" height="941" loading="lazy" decoding="async">
+          <img src="assets/hp393-a-city.webp" alt="现代办公楼与旧街铺旁，供能刻线沿电车站台延伸" width="1672" height="941" loading="lazy" decoding="async">
           <figcaption>维斯珀街景概念 · 公共交通、日用术具与学院旧馆</figcaption>
         </figure>
 
@@ -390,11 +396,11 @@
       <div class="wrap">
         <header class="chapter-heading">
           <h2>人物与场景美术</h2>
-          <p>现有概念图展示维斯珀街景、班车和公司年会。人物造型以视觉参考呈现。</p>
+          <p>从电车供能到连廊导引，术式直接服务现代街区里的人和工作。班车、下车口和年会沿用玩家视角。</p>
         </header>
         <div class="plates">
-          <button type="button" class="plate plate-city" data-plate="a-city" data-caption="魔力沿电车线路供能。广场里的幻境试演由独立术具维持。">
-            <img src="assets/hp34-a-city.webp" alt="当代魔法城市电车线及广场上的鲸状幻境" width="1672" height="941" loading="lazy">
+          <button type="button" class="plate plate-city" data-plate="a-city" data-caption="写字楼和老街铺共用同一条现代电车线，磨损的铜刻线与供能表负责电车进站。">
+            <img src="assets/hp393-a-city.webp" alt="维斯珀街头可见实际使用中的电车供能术式" width="1672" height="941" loading="lazy">
             <span>维斯珀的冬夜</span>
           </button>
           <button type="button" class="plate plate-bus" data-plate="a-bus" data-caption="从普通公司班车的座位向窗外看。">
@@ -408,6 +414,10 @@
           <button type="button" class="plate plate-gala" data-plate="a-gala" data-caption="坐在普通的席位上，听老板发言。">
             <img src="assets/hp38-a-gala.webp" alt="从年会座位望向台上讲话的老板" width="1672" height="941" loading="lazy">
             <span>公司年会</span>
+          </button>
+          <button type="button" class="plate plate-calibration" data-plate="a-calibration" data-caption="校验片显出正在生效的导引线。卸货处挡住了行人，柱子另一侧有通往同一出口的步道。">
+            <img src="assets/hp393-a-calibration.webp" alt="连廊入口的铜片贴住验印，一道导引线穿过装满纸箱的推车下方" width="1672" height="941" loading="lazy" decoding="async">
+            <span>工房的连廊校验</span>
           </button>
           <button type="button" class="plate plate-eras" data-plate="a-eras" data-caption="原图册概念 · 维斯珀四个技术时代在同一座城市留下印记。">
             <img src="assets/vesper-four-eras-v32.webp" alt="维斯珀四个技术时代概念图" width="1672" height="941" loading="lazy">
@@ -484,7 +494,7 @@
             </div>
           </li>
           <li>
-            <figure><img src="assets/hp37-b-manor.webp" alt="长明庄园在雪夜里亮起暖灯，门厅通向几处生活和工作空间" width="1672" height="941" loading="lazy" decoding="async"></figure>
+            <figure><img src="assets/hp393-b-start.webp" alt="第一间可用的雪城事务所，桌上有一盏小灯和钥匙，门厅留有退役羽灯芯" width="1672" height="941" loading="lazy" decoding="async"></figure>
             <div class="story-timeline-copy">
               <h3>点亮自己的第一个房间</h3>
               <p>取得执照后，你又获准使用一处闲置事务所，有了自己的经营据点。把旧灯芯留在门厅，打开长明庄园的账簿，为下一班备料。</p>
@@ -514,6 +524,10 @@
 
           <article class="early-stage">
             <h3>去北线，把成果带回来</h3>
+            <figure class="story-detail-image">
+              <img src="assets/hp393-b-return.webp" alt="卢西恩在事务所桌旁查看从北线带回的旧线路图，雪站的退役灯芯留在架上" width="1672" height="941" loading="lazy" decoding="async">
+              <figcaption>旧线委托的回访示例。带回来的路图还能帮下一次出勤，卢西恩从纸面上认出熟悉的旧站。</figcaption>
+            </figure>
             <p>修好羽灯后，北线还有待处理的委托。这里把冬日沿线例行巡检称作巡礼。带备好供能的信标前往，按章节逐站推进。出勤按委托范围办理，高风险公共许可由独立监察机构另签。</p>
             <dl class="early-ledger">
               <div><dt>普通节点</dt><dd>沿线检查设备、处理普通故障时，用掉信标内的供能，按既有信标数量结算。力量降低普通节点损耗。信标不足就回庄园用月露准备下一批。</dd></div>
@@ -569,6 +583,7 @@
         <header class="chapter-heading">
           <h2 id="b-systems-title">四个核心玩法包装</h2>
           <p>长明之城沿用 GOV 的资源经营、伙伴培养、章节探索与关系养成。玩家取得学院基础执照后，获准使用闲置事务所，在庄园经营自己的据点，准备出勤，再把委托成果带回来。</p>
+          <a class="action gov-jump" href="#b-gov">查看 14 项 GOV 对照</a>
         </header>
         <div class="package-cards">
           <article><p class="system-name" lang="en">Castle</p><h3>长明庄园</h3><p>回庄园账簿收取星辉与月露。出勤前，用月露备好便携的契约信标。</p><p>星辉用于培养。月露转成信标里的供能，跟随出勤队伍去现场。</p></article>
@@ -589,6 +604,7 @@
 
         <section class="systems-block" id="b-gov" aria-labelledby="b-gov-title">
           <h3 id="b-gov-title">长明之城的 14 项玩法包装</h3>
+          <p class="systems-note gov-name-note">GOV 系统的中文名称为便于对照的译名。</p>
           <table class="systems-ledger" role="table" aria-labelledby="b-gov-title">
             <colgroup><col class="package-col"><col class="source-col"><col class="action-col"><col class="result-col"></colgroup>
             <thead role="rowgroup"><tr role="row">
@@ -599,86 +615,86 @@
             </tr></thead>
             <tbody role="rowgroup">
               <tr role="row">
-                <th scope="row" role="rowheader">长明庄园 <span lang="en">Castle</span></th>
-                <td role="cell" class="gov-original"><span class="systems-mobile-label" aria-hidden="true">GOV 原玩法</span>在城堡按次数收取血液和花蜜，用花蜜征募蝙蝠。血液用于升级守卫，蝙蝠用于推进探索章节。</td>
+                <th scope="row" role="rowheader">长明庄园</th>
+                <td role="cell" class="gov-original"><span class="systems-mobile-label" aria-hidden="true">GOV 原玩法</span><strong class="gov-system-name">城堡 <span lang="en">Castle</span></strong>在城堡按次数收取血液和花蜜，用花蜜征募蝙蝠。血液用于升级守卫，蝙蝠用于推进探索章节。</td>
                 <td role="cell"><span class="systems-mobile-label" aria-hidden="true">玩家去哪、做什么</span>在获准使用的据点按次数收取星辉与月露。出勤前用月露给信标备好供能。</td>
                 <td role="cell"><span class="systems-mobile-label" aria-hidden="true">产出和下一步</span>星辉投入伙伴培养，信标带去巡礼。契约师阶位影响收取次数。</td>
               </tr>
               <tr role="row">
-                <th scope="row" role="rowheader">契约魔法使 <span lang="en">Wardens</span></th>
-                <td role="cell" class="gov-original"><span class="systems-mobile-label" aria-hidden="true">GOV 原玩法</span>选一名守卫花血液升级，再通过天赋、属性书和晋升继续培养。四维影响产出和探索，出战另看个人战力。</td>
+                <th scope="row" role="rowheader">契约魔法使</th>
+                <td role="cell" class="gov-original"><span class="systems-mobile-label" aria-hidden="true">GOV 原玩法</span><strong class="gov-system-name">守卫 <span lang="en">Wardens</span></strong>选一名守卫花血液升级，再通过天赋、属性书和晋升继续培养。四维影响产出和探索，出战另看个人战力。</td>
                 <td role="cell"><span class="systems-mobile-label" aria-hidden="true">玩家去哪、做什么</span>按委托需要选择已加入的同行。用星辉提升等级，通过天赋、书籍、突破、光环与羁绊继续培养。</td>
                 <td role="cell"><span class="systems-mobile-label" aria-hidden="true">产出和下一步</span>四维回到生产与探索，章末由实际出战伙伴的个人战力结算。</td>
               </tr>
               <tr role="row">
-                <th scope="row" role="rowheader">雪城巡礼 <span lang="en">Exploration</span></th>
-                <td role="cell" class="gov-original"><span class="systems-mobile-label" aria-hidden="true">GOV 原玩法</span>普通节点消耗蝙蝠，力量影响蝙蝠损耗。章末由守卫挑战首领，推进后获得章节奖励和威望。</td>
+                <th scope="row" role="rowheader">雪城巡礼</th>
+                <td role="cell" class="gov-original"><span class="systems-mobile-label" aria-hidden="true">GOV 原玩法</span><strong class="gov-system-name">章节探索 <span lang="en">Explore</span></strong>普通节点消耗蝙蝠，力量影响蝙蝠损耗。章末由守卫挑战首领，推进后获得章节奖励和威望。</td>
                 <td role="cell"><span class="systems-mobile-label" aria-hidden="true">玩家去哪、做什么</span>沿冬日线路推进例行巡检，普通节点使用信标维持现场供能，力量影响消耗。章末由一位出战伙伴处理险情。</td>
                 <td role="cell"><span class="systems-mobile-label" aria-hidden="true">产出和下一步</span>完成后让设备或通行恢复，领取章节和主线奖励。北线带回的资料或用品在后续委托剧情里继续使用。</td>
               </tr>
               <tr role="row">
-                <th scope="row" role="rowheader">心意之约 <span lang="en">Lovers</span></th>
-                <td role="cell" class="gov-original"><span class="systems-mobile-label" aria-hidden="true">GOV 原玩法</span>送礼提亲密或吸引力。亲密解锁血契节点，吸引力影响约会所得羁绊经验。用经验升级血契，增益关联守卫。</td>
+                <th scope="row" role="rowheader">心意之约</th>
+                <td role="cell" class="gov-original"><span class="systems-mobile-label" aria-hidden="true">GOV 原玩法</span><strong class="gov-system-name">恋人 <span lang="en">Lovers</span></strong>送礼提亲密或吸引力。亲密解锁血契节点，吸引力影响约会所得羁绊经验。用经验升级血契，增益关联守卫。</td>
                 <td role="cell"><span class="systems-mobile-label" aria-hidden="true">玩家去哪、做什么</span>日常约会按 GOV 随机结算。特定邀约从对象的个人关系入口承接，比如收工后和卢西恩喝茶，由双方决定。</td>
                 <td role="cell"><span class="systems-mobile-label" aria-hidden="true">产出和下一步</span>约会给羁绊经验，用在对应羁绊，加成归到关联伙伴。婉拒私人茶约后，已经成立的职业约定仍可继续。</td>
               </tr>
               <tr role="row">
-                <th scope="row" role="rowheader">家庭传承 <span lang="en">Children / Marriage</span></th>
-                <td role="cell" class="gov-original"><span class="systems-mobile-label" aria-hidden="true">GOV 原玩法</span>约会可能获得孩子。消耗训练次数或道具将后代养至成年，再与其他玩家的成年子女联姻。成长和联姻为账号提供属性。</td>
+                <th scope="row" role="rowheader">家庭传承</th>
+                <td role="cell" class="gov-original"><span class="systems-mobile-label" aria-hidden="true">GOV 原玩法</span><strong class="gov-system-name">子女与联姻 <span lang="en">Children / Marriage</span></strong>约会可能获得孩子。消耗训练次数或道具将后代养至成年，再与其他玩家的成年子女联姻。成长和联姻为账号提供属性。</td>
                 <td role="cell"><span class="systems-mobile-label" aria-hidden="true">玩家去哪、做什么</span>照料和培养家中的后代。后代成年后，在双方同意的剧情前提下进入联姻。</td>
                 <td role="cell"><span class="systems-mobile-label" aria-hidden="true">产出和下一步</span>后代成长和联姻提供账号属性。学院中的师徒关系可在人物剧情中展开。</td>
               </tr>
               <tr role="row">
-                <th scope="row" role="rowheader">冬夜邂逅 <span lang="en">Masquerade</span></th>
-                <td role="cell" class="gov-original"><span class="systems-mobile-label" aria-hidden="true">GOV 原玩法</span>消耗寻访体力和幸运值出游。反复偶遇可推进恋人开放，重逢已有恋人可积累亲密，途中也可能获得培养道具。</td>
+                <th scope="row" role="rowheader">冬夜邂逅</th>
+                <td role="cell" class="gov-original"><span class="systems-mobile-label" aria-hidden="true">GOV 原玩法</span><strong class="gov-system-name">变装寻访 <span lang="en">Masquerade</span></strong>消耗寻访体力和幸运值出游。反复偶遇可推进恋人开放，重逢已有恋人可积累亲密，途中也可能获得培养道具。</td>
                 <td role="cell"><span class="systems-mobile-label" aria-hidden="true">玩家去哪、做什么</span>消耗寻访次数走访城中地点，例如在雪站再遇已经相识的卢西恩。必要时用月露补充幸运值。</td>
                 <td role="cell"><span class="systems-mobile-label" aria-hidden="true">产出和下一步</span>与已开放的对象重逢可积累亲密，也有机会获得培养道具。</td>
               </tr>
               <tr role="row">
-                <th scope="row" role="rowheader">星辉试炼 <span lang="en">Arena</span></th>
-                <td role="cell" class="gov-original"><span class="systems-mobile-label" aria-hidden="true">GOV 原玩法</span>一名出战守卫连续选敌，血量延续到下一场。可用战斗功勋或钻石购买临时增益，按竞技表现结算积分。</td>
+                <th scope="row" role="rowheader">星辉试炼</th>
+                <td role="cell" class="gov-original"><span class="systems-mobile-label" aria-hidden="true">GOV 原玩法</span><strong class="gov-system-name">竞技场 <span lang="en">Arena</span></strong>一名出战守卫连续选敌，血量延续到下一场。可用战斗功勋或钻石购买临时增益，按竞技表现结算积分。</td>
                 <td role="cell"><span class="systems-mobile-label" aria-hidden="true">玩家去哪、做什么</span>在正式术式试炼中派一位契约魔法使出战，选对手并运用当场增益。</td>
                 <td role="cell"><span class="systems-mobile-label" aria-hidden="true">产出和下一步</span>伙伴养成和对局决策进入竞技表现，按原有竞技规则结算。</td>
               </tr>
               <tr role="row">
-                <th scope="row" role="rowheader">星象圣堂 <span lang="en">Conclave</span></th>
-                <td role="cell" class="gov-original"><span class="systems-mobile-label" aria-hidden="true">GOV 原玩法</span>用集会旗开桌或到其他玩家桌上选席。花集会点数升级四类印记，为全体守卫和部分属性书提供增益。</td>
+                <th scope="row" role="rowheader">星象圣堂</th>
+                <td role="cell" class="gov-original"><span class="systems-mobile-label" aria-hidden="true">GOV 原玩法</span><strong class="gov-system-name">集会 <span lang="en">Conclave</span></strong>用集会旗开桌或到其他玩家桌上选席。花集会点数升级四类印记，为全体守卫和部分属性书提供增益。</td>
                 <td role="cell"><span class="systems-mobile-label" aria-hidden="true">玩家去哪、做什么</span>主持一桌星象集会，或去别人的桌上选席参加。</td>
                 <td role="cell"><span class="systems-mobile-label" aria-hidden="true">产出和下一步</span>收取集会点数，升级力量、魅力、智力、精神四类全队印记，强化伙伴与部分书籍的收益。</td>
               </tr>
               <tr role="row">
-                <th scope="row" role="rowheader">契约灵宠 <span lang="en">Familiars</span></th>
-                <td role="cell" class="gov-original"><span class="systems-mobile-label" aria-hidden="true">GOV 原玩法</span>孵化魔宠蛋，用喂养和互动培养个体。可派魔宠做杂务，也可养成并编队，参加魔宠专属模式。</td>
+                <th scope="row" role="rowheader">契约灵宠</th>
+                <td role="cell" class="gov-original"><span class="systems-mobile-label" aria-hidden="true">GOV 原玩法</span><strong class="gov-system-name">魔宠 <span lang="en">Familiars</span></strong>孵化魔宠蛋，用喂养和互动培养个体。可派魔宠做杂务，也可养成并编队，参加魔宠专属模式。</td>
                 <td role="cell"><span class="systems-mobile-label" aria-hidden="true">玩家去哪、做什么</span>在庄园照料、培养自己收集的灵宠，让它们参与既有的日常协作。</td>
                 <td role="cell"><span class="systems-mobile-label" aria-hidden="true">产出和下一步</span>灵宠成长与特性给伙伴属性带来增益。</td>
               </tr>
               <tr role="row">
-                <th scope="row" role="rowheader">学院同盟 <span lang="en">Guild</span></th>
-                <td role="cell" class="gov-original"><span class="systems-mobile-label" aria-hidden="true">GOV 原玩法</span>加入公会后进行捐献、任务、公会首领和守卫派遣。完成贡献或协作，获得公会进度和可用于兑换的货币。</td>
+                <th scope="row" role="rowheader">学院同盟</th>
+                <td role="cell" class="gov-original"><span class="systems-mobile-label" aria-hidden="true">GOV 原玩法</span><strong class="gov-system-name">公会 <span lang="en">Guild</span></strong>加入公会后进行捐献、任务、公会首领和守卫派遣。完成贡献或协作，获得公会进度和可用于兑换的货币。</td>
                 <td role="cell"><span class="systems-mobile-label" aria-hidden="true">玩家去哪、做什么</span>加入由学院协调的持证事务所协作组织。为共同委托贡献物资，参与同盟任务和竞争。</td>
                 <td role="cell"><span class="systems-mobile-label" aria-hidden="true">产出和下一步</span>成员拿到各自的贡献和协作收益。涉及高风险公共设施的项目仍按独立监察机构的审批范围办理。</td>
               </tr>
               <tr role="row">
-                <th scope="row" role="rowheader">长明荣誉榜 <span lang="en">Rankings</span></th>
-                <td role="cell" class="gov-original"><span class="systems-mobile-label" aria-hidden="true">GOV 原玩法</span>按活动统计资源消耗、实力增长等指定指标，依名次结算奖励。每期的计分口径随榜单变化。</td>
+                <th scope="row" role="rowheader">长明荣誉榜</th>
+                <td role="cell" class="gov-original"><span class="systems-mobile-label" aria-hidden="true">GOV 原玩法</span><strong class="gov-system-name">限时排行榜 <span lang="en">Rankings</span></strong>按活动统计资源消耗、实力增长等指定指标，依名次结算奖励。每期的计分口径随榜单变化。</td>
                 <td role="cell"><span class="systems-mobile-label" aria-hidden="true">玩家去哪、做什么</span>查看不同周期榜单在比什么，包括实力成长、资源投入和关系进展。</td>
                 <td role="cell"><span class="systems-mobile-label" aria-hidden="true">产出和下一步</span>每张榜按该期主题记成绩和结算。</td>
               </tr>
               <tr role="row">
-                <th scope="row" role="rowheader">契约师阶位 <span lang="en">Lord Level</span></th>
-                <td role="cell" class="gov-original"><span class="systems-mobile-label" aria-hidden="true">GOV 原玩法</span>通过章节、领主事件和任务积累威望，提高领主等级。到达相应等级可开放功能或获得特定守卫。</td>
+                <th scope="row" role="rowheader">契约师阶位</th>
+                <td role="cell" class="gov-original"><span class="systems-mobile-label" aria-hidden="true">GOV 原玩法</span><strong class="gov-system-name">领主等级 <span lang="en">Lord Level</span></strong>通过章节、领主事件和任务积累威望，提高领主等级。到达相应等级可开放功能或获得特定守卫。</td>
                 <td role="cell"><span class="systems-mobile-label" aria-hidden="true">玩家去哪、做什么</span>按命运篇章和委托履历积累威望，提升契约师阶位。</td>
                 <td role="cell"><span class="systems-mobile-label" aria-hidden="true">产出和下一步</span>提高收取次数，开放相应功能。公共高风险许可仍由独立监察机构另行审批。</td>
               </tr>
               <tr role="row">
-                <th scope="row" role="rowheader">命运篇章 <span lang="en">Main Quest</span></th>
-                <td role="cell" class="gov-original"><span class="systems-mobile-label" aria-hidden="true">GOV 原玩法</span>按主界面任务完成指定章节、收取、培养或其他日常次数。达标后领奖，继续推进后续任务。</td>
+                <th scope="row" role="rowheader">命运篇章</th>
+                <td role="cell" class="gov-original"><span class="systems-mobile-label" aria-hidden="true">GOV 原玩法</span><strong class="gov-system-name">主线任务 <span lang="en">Story Missions</span></strong>按主界面任务完成指定章节、收取、培养或其他日常次数。达标后领奖，继续推进后续任务。</td>
                 <td role="cell"><span class="systems-mobile-label" aria-hidden="true">玩家去哪、做什么</span>从雪站开始认识同行，在庄园备料和培养，再去城中履约。</td>
                 <td role="cell"><span class="systems-mobile-label" aria-hidden="true">产出和下一步</span>任务奖励支持下一轮经营。委托和交接记录继续串起庄园成长与长明者线索。</td>
               </tr>
               <tr role="row">
-                <th scope="row" role="rowheader">冬夜舞会 <span>活动与外观</span></th>
-                <td role="cell" class="gov-original"><span class="systems-mobile-label" aria-hidden="true">GOV 原玩法</span>原作有多种限时活动。按各自规则完成任务或推进活动关卡，获取积分或代币，再兑换材料、外观或领取排行奖励。</td>
+                <th scope="row" role="rowheader">冬夜舞会</th>
+                <td role="cell" class="gov-original"><span class="systems-mobile-label" aria-hidden="true">GOV 原玩法</span><strong class="gov-system-name">限时活动与外观奖励</strong>原作有多种限时活动。按各自规则完成任务或推进活动关卡，获取积分或代币，再兑换材料、外观或领取排行奖励。</td>
                 <td role="cell"><span class="systems-mobile-label" aria-hidden="true">玩家去哪、做什么</span>通过城中的冬夜舞会参加季节活动与限时召集。</td>
                 <td role="cell"><span class="systems-mobile-label" aria-hidden="true">产出和下一步</span>投放节日礼服等外观和养成资源，具体条件待核对。</td>
               </tr>
@@ -717,7 +733,7 @@
       <div class="wrap">
         <header class="chapter-heading">
           <h2>人物与场景美术</h2>
-          <p>银白雪景、紫蓝冬夜与暖金灯光。人物采用成年魔法师的冬装和礼服，区分雪站工作、学院庆典与庄园生活。</p>
+          <p>银白雪景、紫蓝冬夜与暖金灯光。画面从第一间事务所、出勤带回的旧图，接到日后长成的庄园。</p>
         </header>
         <div class="plates">
           <button type="button" class="plate plate-city" data-plate="b-city" data-caption="学院古塔与雪中电车同处一城。街区暖灯保留原案中的银白雪景、紫蓝冬夜和暖金色光。">
@@ -736,9 +752,17 @@
             <img src="assets/hp38-b-lamp.webp" alt="卢西恩在侧面修羽灯外环，玩家从另一侧稳住灯芯" width="1672" height="941" loading="lazy" decoding="async">
             <span>雪站共修羽灯</span>
           </button>
+          <button type="button" class="plate plate-start" data-plate="b-start" data-caption="刚获准使用的事务所。把退役羽灯芯放好，今晚先用这一间房准备出勤。">
+            <img src="assets/hp393-b-start.webp" alt="第一间可用的雪城事务所，桌上有一盏小灯和钥匙，门厅留有退役羽灯芯" width="1672" height="941" loading="lazy" decoding="async">
+            <span>庄园起点 · 事务所第一间房</span>
+          </button>
+          <button type="button" class="plate plate-return" data-plate="b-return" data-caption="旧线委托的回访示例。带回来的路图还能帮下一次出勤，卢西恩从纸面上认出熟悉的旧站。">
+            <img src="assets/hp393-b-return.webp" alt="卢西恩在事务所桌旁查看从北线带回的旧线路图，雪站的退役灯芯留在架上" width="1672" height="941" loading="lazy" decoding="async">
+            <span>把北线的旧图带回来</span>
+          </button>
           <button type="button" class="plate plate-manor" data-plate="b-manor" data-caption="把雪站退役的灯芯陈列在门厅。庄园日后可发展为契约大厅、温室、藏书室与宴会厅。">
             <img src="assets/hp37-b-manor.webp" alt="雪中长明庄园和暖光房间" width="1672" height="941" loading="lazy" decoding="async">
-            <span>长明庄园</span>
+            <span>发展后的长明庄园</span>
           </button>
         </div>
         <a class="archive-link" href="archive-v32.html#b-dossier">查阅 1B 早期设定图册</a>
@@ -747,7 +771,7 @@
   </main>
 
   <footer class="site-footer wrap">
-    <span>HP · 双案提案 V3.9.2</span>
+    <span>HP · 双案提案 V3.9.3</span>
     <a href="archive-v32.html">早期试作档案</a>
   </footer>
 

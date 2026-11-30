@@ -124,3 +124,8 @@
 .systems-stations a { font-size:.77rem; color:#9fdfdf; justify-self:start; }
 @media(max-width:820px) { .systems-stations { grid-template-columns:repeat(2,minmax(0,1fr)); } .systems-stations li:nth-child(2n) { border-right:0; } .systems-stations li:nth-child(-n + 2) { border-bottom:1px solid #454d62; } }
 @media(max-width:430px) { .systems-stations { grid-template-columns:1fr; } .systems-stations li { border-right:0; border-bottom:1px solid #454d62; } .systems-stations li:last-child { border-bottom:0; } }
+
+.gov-jump { margin-top:.75rem; }
+.gov-name-note { margin:.3rem 0 .75rem; }
+.gov-system-name { display:block; margin:0 0 .25rem; color:var(--text); font-size:.91rem; line-height:1.35; font-weight:730; }
+.gov-system-name span { color:var(--accent); font-weight:525; font-size:.76rem; }
