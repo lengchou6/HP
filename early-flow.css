@@ -1,0 +1,36 @@
+
+.story-timeline .early-ledger { margin-top:.9rem; }
+.story-timeline .early-ledger dd { margin-top:.16rem; }
+.early-flow { margin-top:clamp(1.75rem,5vw,4.8rem); }
+.early-flow > header { max-width:52rem; margin-bottom:1.1rem; }
+.early-flow > header h3,.early-flow > h3 { font:700 clamp(1.5rem,3vw,2.35rem)/1.2 var(--display); text-wrap:balance; }
+.early-flow > header p,.early-flow > h3 + p { margin-top:.45rem; color:var(--muted); }
+.early-flow > ol,.early-flow.early-cards { list-style:none; padding:0; margin-block:1rem 0; display:grid; gap:clamp(.75rem,1.8vw,1.35rem); }
+.early-stage { position:relative; min-width:0; padding:clamp(.9rem,2vw,1.5rem); margin-top:.9rem; background:var(--panel); border:1px solid var(--line); border-inline-start:2px solid var(--accent); border-radius:5px; }
+.early-stage h3,.early-stage h4 { font:700 clamp(1.15rem,2vw,1.66rem)/1.24 var(--display); margin:0; }
+.early-stage p { margin:.46rem 0 0; }
+.early-stage p + p { margin-top:.46rem; }
+.early-stage header { display:grid; gap:.35rem; }
+.early-stage header p { color:var(--muted); }
+.early-stage .plot-note { margin-top:.66rem; }
+.early-stage ul,.early-stage ol { padding-inline-start:1.35rem; margin-block:.55rem 0; }
+.early-ledger { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:.05rem .8rem; margin-top:.82rem; border-top:1px solid var(--line); }
+.early-ledger > div { min-width:0; border-bottom:1px solid var(--line); padding:.54rem 0; }
+.early-ledger dt { color:var(--accent); font-size:.82rem; font-weight:700; }
+.early-ledger dd { margin:.17rem 0 0; color:var(--text); font-size:.88rem; line-height:1.55; }
+.early-ledger dd a,.early-link { text-underline-offset:.2em; }
+.early-link { color:var(--accent); font-size:.85rem; }
+.early-note { color:var(--muted); font-size:.88rem; }
+.early-flow + .plot-target { margin-top:1.8rem; }
+.early-stage:target { outline:1px solid var(--accent); outline-offset:2px; }
+@media (max-width:610px) {
+  .early-ledger { grid-template-columns:1fr; }
+  .story-timeline .early-ledger { margin-top:.55rem; }
+}
+
+.story-timeline li { align-items:center; }
+.story-timeline li > figure img { height:auto; aspect-ratio:16/9; object-fit:contain; }
+.story-timeline li > figure { background:var(--mast); }
+@media (min-width:1000px) {
+  .early-stage .early-ledger:has(> div:nth-child(3):last-child) { grid-template-columns:repeat(3,minmax(0,1fr)); }
+}
