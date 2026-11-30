@@ -129,10 +129,71 @@
       title: '把用途牌试挂到连廊',
       text: carryText(state) + (state.night === 2
         ? state.trained
-          ? ' 亚瑟已整理出雨天测点，可以提前校验避雨出口。避雨通行已从 3 印降到 2 印。'
+          ? ' 亚瑟已经点亮预检灯，打开穿过连廊内门的近路。避雨通行从 3 印降到 2 印。'
           : ' 亚瑟此班负责常规勘查。避雨通行耗 3 印，配送通行耗 2 印。'
         : ' 后勤等着送货，晚班同事也在找一条不必绕路的出口。两种用途都可以先试挂。'),
     };
+  }
+
+  const pathPoints = {
+    freight: [[12, 52], [46, 52], [46, 20], [86, 20]],
+    walk: [[12, 52], [46, 52], [46, 93], [70, 93], [70, 76], [86, 76]],
+    shortcut: [[12, 52], [65, 52], [65, 76], [86, 76]],
+  };
+  const plateNames = {freight: '配送牌', walk: '避雨牌'};
+
+  function pointsFor(state, id) {
+    return id === 'walk' && state.night === 2 && state.trained ? pathPoints.shortcut : pathPoints[id];
+  }
+
+  function routeTrack(state, id) {
+    const track = document.createElement('div');
+    track.className = 'corridor-track';
+    track.dataset.track = id;
+    const points = pointsFor(state, id);
+    for (let index = 1; index < points.length; index++) {
+      const [x1, y1] = points[index - 1];
+      const [x2, y2] = points[index];
+      const segment = document.createElement('span');
+      segment.className = 'corridor-segment';
+      if (x1 === x2) segment.classList.add('is-vertical');
+      Object.assign(segment.style, {
+        left: Math.min(x1, x2) + '%', top: Math.min(y1, y2) + '%',
+        width: Math.abs(x1 - x2) + '%', height: Math.abs(y1 - y2) + '%',
+      });
+      track.append(segment);
+    }
+    return track;
+  }
+
+  function travelFrames(points, width, height) {
+    let distance = 0;
+    const cumulative = [0];
+    for (let index = 1; index < points.length; index++) {
+      const [x1, y1] = points[index - 1];
+      const [x2, y2] = points[index];
+      distance += Math.hypot((x2 - x1) * width, (y2 - y1) * height);
+      cumulative.push(distance);
+    }
+    const frames = points.map(([x, y], index) => ({
+      left: x + '%', top: y + '%', opacity: index === 0 ? 0 : 1,
+      offset: distance ? cumulative[index] / distance : index / (points.length - 1),
+    }));
+    const reveal = Math.min(.045, frames[1].offset / 2);
+    const progress = reveal / frames[1].offset;
+    const [[x1, y1], [x2, y2]] = points;
+    frames.splice(1, 0, {
+      left: (x1 + (x2 - x1) * progress) + '%',
+      top: (y1 + (y2 - y1) * progress) + '%',
+      opacity: 1, offset: reveal,
+    });
+    return frames;
+  }
+
+  function unitFor(route) {
+    const unit = document.createElement('span');
+    unit.className = 'corridor-unit ' + (route === 'freight' ? 'is-cargo' : 'is-worker');
+    return unit;
   }
 
   function mount(board) {
@@ -144,15 +205,34 @@
     const rounds = [...board.querySelectorAll('[data-corridor-night]')];
     const values = [...board.querySelectorAll('[data-corridor-value]')];
     const gates = [...board.querySelectorAll('[data-corridor-gate]')];
+    const plates = [...board.querySelectorAll('[data-corridor-plate]')];
+    const slot = board.querySelector('[data-corridor-slot]');
+    const face = slot.querySelector('[data-corridor-slot-face]');
+    const slotHint = slot.querySelector('[data-corridor-slot-hint]');
+    const mapHeading = board.querySelector('[data-corridor-map-heading]');
+    const mapNote = board.querySelector('[data-corridor-map-note]');
+    const paths = board.querySelector('[data-corridor-paths]');
+    const flow = board.querySelector('[data-corridor-flow]');
+    const carryActors = board.querySelector('[data-corridor-carry-actors]');
+    const replay = board.querySelector('[data-corridor-replay]');
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
     const gala = document.getElementById('a-paper-bird');
     let state = initialState();
     let history = [];
+    let held = null;
+    let dragging = null;
+    let playback = {result: null, moving: false, arrived: 0, animations: []};
+
     try {
       const saved = restore(JSON.parse(window.localStorage.getItem(storageKey)));
       state = saved.state;
       history = saved.history;
     } catch {
       // The trial also works when local storage is unavailable.
+    }
+
+    function currentResult() {
+      return state.night === 1 ? state.first : state.second;
     }
 
     function persist() {
@@ -164,14 +244,192 @@
       }
     }
 
-    function render(focus = false) {
-      const current = scene(state, gala?.dataset.completed === 'true');
-      const result = state.night === 1 ? state.first : state.second;
+    function drawArrivals(result) {
+      const [x, y] = pointsFor(state, result.id).at(-1);
+      const group = Array.from({length: Math.min(result.amount, 4)}, (_, index) => {
+        const unit = unitFor(result.id);
+        unit.classList.add('is-arrived');
+        unit.style.left = (x - 12 + index * 5.5) + '%';
+        unit.style.top = (y + 11) + '%';
+        return unit;
+      });
+      flow.replaceChildren(...group);
+    }
+
+    function clearFlow(result = null) {
+      for (const animation of playback.animations) animation.cancel();
+      playback = {result, moving: false, arrived: result?.amount ?? 0, animations: []};
+      flow.replaceChildren();
+    }
+
+    function paintTraffic() {
+      const result = currentResult();
       const selected = result?.id ?? state.preview;
-      const selectedMode = result ? 'open' : state.preview ? 'preview' : 'closed';
+      const moving = playback.moving;
+      board.dataset.traffic = moving ? 'moving' : result ? 'arrived' : 'idle';
+      gates.forEach(gate => {
+        const id = gate.dataset.corridorGate;
+        const plan = estimate(state, id);
+        if (result && id === selected) {
+          gate.textContent = moving
+            ? '通行中 · 到达 ' + playback.arrived + '/' + result.amount
+            : '已通行 · 到达 ' + result.amount + result.unit;
+        } else {
+          gate.textContent = (id === selected ? '试挂预览' : '关闭') + ' · 预计 ' + plan.amount + plan.unit;
+        }
+      });
+      replay.hidden = !result;
+      replay.disabled = moving;
+    }
+
+    function updateMapNote() {
+      const result = currentResult();
+      let note;
+      if (result) {
+        const carrier = result.id === 'freight' ? '推车上的货物' : '晚班同事';
+        note = playback.moving
+          ? carrier + '正从园区侧门走向' + result.destination + '。'
+          : result.destination + '已接到 ' + result.amount + result.unit + '。';
+        const feedback = playback.moving
+          ? '埃莉诺已签发。看' + carrier + '沿实线通过连廊，抵达后记入交接簿。'
+          : scene(state, gala?.dataset.completed === 'true').text;
+        if (text.textContent !== feedback) text.textContent = feedback;
+      } else if (held) {
+        note = '已拿起' + plateNames[held] + '。点连廊挂点，或把牌拖到挂点。';
+      } else if (state.preview) {
+        note = '虚线显示试挂走法。签发后，这条路线才会打开。';
+      } else if (state.phase === 'prepare') {
+        note = '先领本晚的路标印，再从图下方拿起用途牌。';
+      } else {
+        note = '拿起一张用途牌，再挂到连廊中间的挂点。';
+      }
+      if (mapNote.textContent !== note) mapNote.textContent = note;
+    }
+
+    function playFlow() {
+      const result = currentResult();
+      if (!result) return;
+      clearFlow(result);
+      const bounds = flow.getBoundingClientRect();
+      if (reduceMotion.matches || typeof Element.prototype.animate !== 'function' || !bounds.width || !bounds.height) {
+        drawArrivals(result);
+        paintTraffic();
+        updateMapNote();
+        return;
+      }
+      playback.moving = true;
+      playback.arrived = 0;
+      const run = playback;
+      paintTraffic();
+      updateMapNote();
+      const frames = travelFrames(pointsFor(state, result.id), bounds.width, bounds.height);
+      const duration = state.night === 2 && state.trained && result.id === 'walk' ? 1750 : 2350;
+      for (let index = 0; index < result.amount; index++) {
+        const unit = unitFor(result.id);
+        flow.append(unit);
+        const animation = unit.animate(frames, {
+          duration, delay: index * 195, easing: 'linear', fill: 'both',
+        });
+        run.animations.push(animation);
+        animation.onfinish = () => {
+          if (playback !== run) return;
+          unit.remove();
+          run.arrived++;
+          if (run.arrived === result.amount) {
+            run.moving = false;
+            run.animations = [];
+            drawArrivals(result);
+            updateMapNote();
+          }
+          paintTraffic();
+        };
+      }
+    }
+
+    function paintCarry() {
+      const props = [];
+      if (state.night === 2 && state.first.id === 'freight') {
+        props.push(['freight', 73, 35], ['freight', 79, 37]);
+      }
+      if (state.night === 2 && state.first.id === 'walk') {
+        props.push(['walk', 9, 71], ['walk', 15, 76], ['walk', 20, 72]);
+      }
+      const markers = props.map(([route, x, y]) => {
+        const marker = unitFor(route);
+        marker.classList.add('is-waiting');
+        marker.style.left = x + '%';
+        marker.style.top = y + '%';
+        return marker;
+      });
+      if (state.night === 2 && state.trained) {
+        for (const y of [52, 76]) {
+          const light = document.createElement('span');
+          light.className = 'corridor-check-lamp';
+          light.style.left = '65%';
+          light.style.top = y + '%';
+          markers.push(light);
+        }
+      }
+      carryActors.replaceChildren(...markers);
+    }
+
+    function paintMap() {
+      const result = currentResult();
+      const selected = result?.id ?? state.preview;
+      const planning = state.phase === 'plan';
+      const target = held ?? state.preview;
       board.dataset.route = selected ?? '';
-      board.dataset.mode = selectedMode;
+      board.dataset.mode = result ? 'open' : state.preview ? 'preview' : 'closed';
       board.dataset.weather = state.night === 1 ? 'dry' : 'rain';
+      board.dataset.first = state.night === 2 ? state.first.id : '';
+      board.dataset.trained = String(state.night === 2 && state.trained);
+      board.dataset.hand = held ?? '';
+      slot.disabled = !planning;
+      slot.dataset.plate = result?.id ?? state.preview ?? '';
+      face.textContent = result || state.preview ? plateNames[result?.id ?? state.preview] : '空挂点';
+      slotHint.textContent = result ? '埃莉诺已签发' : held ? '挂上' + plateNames[held] : state.preview ? '已试挂' : '试挂牌落点';
+      slot.setAttribute('aria-label', planning && held ? '把' + plateNames[held] + '挂到连廊' : '连廊挂点');
+      plates.forEach(button => {
+        const route = button.dataset.corridorPlate;
+        button.disabled = !planning;
+        button.draggable = planning;
+        button.setAttribute('aria-pressed', String(target === route && planning));
+        button.querySelector('small').textContent = estimate(state, route).cost + ' 印';
+      });
+      const trackOrder = selected
+        ? Object.keys(routes).filter(id => id !== selected).concat(selected)
+        : Object.keys(routes);
+      paths.replaceChildren(...trackOrder.map(id => routeTrack(state, id)));
+      paintCarry();
+      if (playback.result !== result) {
+        clearFlow(result);
+        if (result) drawArrivals(result);
+      }
+      paintTraffic();
+      updateMapNote();
+    }
+
+    function focusOn(element, block = 'nearest') {
+      element.focus({preventScroll: true});
+      element.scrollIntoView({block, behavior: 'instant'});
+    }
+
+    function commit(id) {
+      const next = advance(state, id);
+      if (next === state) return false;
+      state = next;
+      held = null;
+      history.push(id);
+      persist();
+      render();
+      if (id === 'sign' || id === 'advance') focusOn(mapHeading, 'start');
+      else focusOn(title);
+      if (id === 'sign') playFlow();
+      return true;
+    }
+
+    function render() {
+      const current = scene(state, gala?.dataset.completed === 'true');
       title.textContent = current.title;
       text.textContent = current.text;
       rounds.forEach(step => {
@@ -185,14 +443,6 @@
         weather: state.night === 1 ? '晴夜 · 园区下班' : '雨夜 · 晚班散场',
       };
       values.forEach(field => { field.textContent = ledger[field.dataset.corridorValue]; });
-      gates.forEach(gate => {
-        const id = gate.dataset.corridorGate;
-        const plan = estimate(state, id);
-        const flag = id === selected ? result ? '已通行' : '试挂预览' : '关闭';
-        gate.textContent = flag + ' · ' + (result && id === selected
-          ? '已通过 ' + result.amount + result.unit
-          : '预计 ' + plan.amount + plan.unit);
-      });
       report.hidden = !state.first;
       report.replaceChildren(...[state.first, state.second].flatMap((entry, index) => {
         if (!entry) return [];
@@ -202,38 +452,95 @@
         return [item];
       }));
       reset.hidden = !history.length;
-      controls.replaceChildren(...actions(state).map(choice => {
+      controls.replaceChildren(...actions(state).filter(choice => !Object.hasOwn(routes, choice.id)).map(choice => {
         const button = document.createElement('button');
         button.type = 'button';
         button.textContent = choice.label;
         button.dataset.corridorAction = choice.id;
-        if (choice.active !== undefined) button.setAttribute('aria-pressed', String(choice.active));
         if (choice.primary) button.classList.add('corridor-confirm');
         if (choice.training) button.classList.add('corridor-training');
         button.disabled = Boolean(choice.disabled);
         const previous = state;
         button.addEventListener('click', () => {
-          if (state !== previous) return;
-          const next = advance(state, choice.id);
-          if (next === state) return;
-          state = next;
-          history.push(choice.id);
-          persist();
-          render(true);
+          if (state === previous) commit(choice.id);
         });
         return button;
       }));
-      if (focus) {
-        title.focus({preventScroll: true});
-        title.scrollIntoView({block: 'nearest'});
+      paintMap();
+    }
+
+    function placePlate(route) {
+      if (!Object.hasOwn(plateNames, route) || state.phase !== 'plan') return;
+      if (!commit(route)) {
+        held = null;
+        paintMap();
+        focusOn(title);
       }
     }
 
+    plates.forEach(button => {
+      const route = button.dataset.corridorPlate;
+      button.addEventListener('click', () => {
+        if (state.phase !== 'plan') return;
+        held = held === route ? null : route;
+        paintMap();
+        if (held) focusOn(slot);
+      });
+      button.addEventListener('dragstart', event => {
+        if (state.phase !== 'plan' || !event.dataTransfer) return;
+        held = route;
+        dragging = route;
+        event.dataTransfer.effectAllowed = 'move';
+        event.dataTransfer.setData('text/plain', plateNames[route]);
+        paintMap();
+      });
+      button.addEventListener('dragend', event => {
+        const routeAtEnd = dragging;
+        dragging = null;
+        delete slot.dataset.dragOver;
+        if (!routeAtEnd || state.phase !== 'plan') return;
+        const target = slot.getBoundingClientRect();
+        if (event.clientX >= target.left && event.clientX <= target.right &&
+            event.clientY >= target.top && event.clientY <= target.bottom) {
+          placePlate(routeAtEnd);
+        }
+      });
+    });
+    slot.addEventListener('click', () => {
+      if (held) placePlate(held);
+      else if (state.phase === 'plan') focusOn(plates[0]);
+    });
+    function allowPlateDrop(event) {
+      if (state.phase !== 'plan' || !dragging) return;
+      event.preventDefault();
+      if (event.dataTransfer) event.dataTransfer.dropEffect = 'move';
+      slot.dataset.dragOver = 'true';
+    }
+    slot.addEventListener('dragenter', allowPlateDrop);
+    slot.addEventListener('dragover', allowPlateDrop);
+    slot.addEventListener('dragleave', event => {
+      if (!slot.contains(event.relatedTarget)) delete slot.dataset.dragOver;
+    });
+    slot.addEventListener('drop', event => {
+      if (state.phase !== 'plan' || !dragging) return;
+      event.preventDefault();
+      const route = dragging;
+      dragging = null;
+      delete slot.dataset.dragOver;
+      placePlate(route);
+    });
+    replay.addEventListener('click', () => {
+      focusOn(mapHeading, 'start');
+      playFlow();
+    });
     reset.addEventListener('click', () => {
       state = initialState();
+      held = null;
+      dragging = null;
       history = [];
       persist();
-      render(true);
+      render();
+      focusOn(title);
     });
     document.addEventListener('vesper:gala-complete', () => {
       if (state.night === 1 && state.phase === 'prepare') render();
