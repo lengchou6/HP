@@ -1,49 +1,4 @@
 const firstTrials = {
-  workshop: {
-    initial: {material: 0, record: 0, permit: '跟台试作'},
-    scenes: {
-      start: {
-        title: '第一次试飞',
-        text: '年会上那条指令还在。先看它在院子里怎么飞。',
-        actions: [['照原来的设定试飞', 'diagnose']],
-      },
-      diagnose: {
-        title: '纸鸟每次都偏向同一边',
-        text: '它认得院门，却总被风推向右边。埃莉诺指给你看试飞记录上的落点，等你说出原因。',
-        actions: [
-          ['认错了门牌', 'diagnose', '纸鸟每次都朝着同一块门牌起飞。看它在哪一段开始偏离。'],
-          ['穿堂风推偏了落点', 'supply'],
-        ],
-      },
-      supply: {
-        title: '为纸鸟做一枚定向符',
-        text: '你在练习台上画出风向。跟台试作有一份备用符材，正好能用来重做落点。',
-        actions: [['领取 1 份备用符材', 'rebuild', null, {material: 1}]],
-      },
-      rebuild: {
-        title: '你准备怎么改？',
-        text: '门边有一块挡风的矮墙，墙后的取货托盘从外面就够得着。',
-        actions: [
-          ['保留路线，让纸鸟飞快一点', 'rebuild', '加速仍要穿过同一股风。先在图上改路线，备用符材还没用。'],
-          ['借矮墙挡风，落到托盘 · 1 份符材', 'deliver', null, {material: 0}],
-        ],
-      },
-      deliver: {
-        title: '这次落稳了',
-        text: '纸鸟贴着矮墙绕过风口。面包房老板从托盘上取走了单子。埃莉诺检查定向符，你把能复现的走法写进试作簿。',
-        actions: [['登记第一份交付', 'commission', null, {record: 1, permit: '可接低风险委托'}]],
-      },
-      commission: {
-        title: '隔壁洗衣铺递来了新委托',
-        text: '洗衣铺的风符总把湿衣吹成一团。凭这份记录，你现在可以接下这件低风险委托，先去观察风从哪里过。',
-        actions: [['接下洗衣铺的风符委托', 'complete', null, {permit: '已接风符委托'}]],
-      },
-      complete: {
-        title: '你有了自己的下一件活',
-        text: '你带走第一份交付记录，也学会了用实际环境校正落点。后续试作可以反复用到这项本事，公共设施仍需由持证者审核。',
-      },
-    },
-  },
   snow: {
     initial: {reminder: '无', contract: '初次见面', room: '空'},
     scenes: {
