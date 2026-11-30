@@ -8,7 +8,7 @@
     a: ['班车', '硬币', '年会', '试映'],
     b: ['钥匙', '雪站', '暖灯', '约定'],
   };
-  const defaultAnchors = {'a-try':'a-story', 'a-studio':'a-long', 'b-opening':'b-story'};
+  const defaultAnchors = {'a-try':'a-story', 'a-studio':'a-story', 'a-gov-demo':'a-systems', 'b-opening':'b-story'};
 
   function followLocation() {
     const fragment = location.hash.slice(1);

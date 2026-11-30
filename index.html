@@ -3,15 +3,14 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="罗宾·默瑟在维斯珀做出第一件独立幻境。1A 的玩法采用 GOV 的工作室、培养和章节探索。">
+  <meta name="description" content="维斯珀日常魔法的项目定位、年会序章、人物、GOV 玩法包装、世界观与美术提案。">
   <title>HP · 维斯珀与长明之城</title>
   <link rel="stylesheet" href="prologue.css?v=3.3">
   <script defer src="prologue-b.js?v=3.3"></script>
   <link rel="stylesheet" href="lore-a.css?v=3.4">
   <link rel="stylesheet" href="systems-a.css?v=3.4">
-  <link rel="stylesheet" href="story-a.css?v=3.5">
-  <script defer src="prologue.js?v=3.5"></script>
-  <script defer src="gov-a.js?v=3.5"></script>
+  <link rel="stylesheet" href="proposal-a.css?v=3.6">
+  <script defer src="prologue.js?v=3.6"></script>
 </head>
 <body data-world="a">
   <a class="skip-link" href="#a-story">跳到序章</a>
@@ -26,11 +25,13 @@
       </nav>
     </div>
     <nav class="chapter-nav" aria-label="本方向章节">
-      <a data-chapter="story" href="#a-story" data-label-a="年会序章" data-label-b="可玩序章">年会序章</a>
-      <a data-chapter="long" href="#a-long" data-label-a="首作与 GOV" data-label-b="后续玩法">首作与 GOV</a>
-      <a data-chapter="world" href="#a-world">世界观</a>
-      <a data-chapter="systems" href="#a-systems" data-only-world="a">玩法包装</a>
-      <a data-chapter="dossier" href="#a-dossier">概念图</a>
+      <a data-chapter="position" href="#a-position" data-only-world="a">项目定位</a>
+      <a data-chapter="story" href="#a-story" data-label-a="前期剧情" data-label-b="可玩序章">前期剧情</a>
+      <a data-chapter="cast" href="#a-cast" data-only-world="a">核心人物</a>
+      <a data-chapter="systems" href="#a-systems" data-only-world="a">系统包装</a>
+      <a data-chapter="world" href="#a-world" data-label-a="世界概念" data-label-b="世界规则">世界概念</a>
+      <a data-chapter="long" href="#b-long" data-only-world="b" hidden>后续玩法</a>
+      <a data-chapter="dossier" href="#a-dossier" data-label-a="人物与场景美术" data-label-b="概念图">人物与场景美术</a>
     </nav>
   </header>
 
@@ -41,110 +42,138 @@
         <p class="kicker">1A · 当代都市魔法</p>
         <h1>维斯珀<br>日常魔法</h1>
         <p class="cover-hook">你只是想把硬币还给那个人。</p>
-        <p>在维斯珀，术式给电车供能，也给游戏公司一点造梦的余地。罗宾·默瑟从年会门口捡到的那枚硬币，追到了一座末班车站。</p>
+        <p>在维斯珀，术式给电车供能，也给游戏公司一点造梦的余地。你像平常一样坐班车。公司年会快开始了，有人在下车口落下一枚硬币。</p>
         <div class="vesper-cover-actions">
-          <a class="action primary" href="#a-story">上班车</a>
-          <a class="action" href="#a-long">试玩 GOV 首章</a>
+          <a class="action primary" href="#a-story">读年会序章</a>
+          <a class="action" href="#a-systems">看 GOV 包装</a>
         </div>
       </div>
     </header>
 
-    <section id="a-story" class="chapter wrap vesper-story">
+    <section id="a-position" class="chapter wrap proposal-chapter">
       <header class="chapter-heading">
-        <h2>年会散场以前</h2>
-        <p>罗宾·默瑟（<span lang="en">Robin Mercer</span>，暂名）是维斯珀一家幻境公司的普通游戏策划。</p>
+        <h2>项目定位</h2>
+        <p>面向海外市场的当代都市魔法题材。玩家从维斯珀一家幻境公司的普通员工出发，逐步参与街区试作、结识合作伙伴，走向自己的独立幻境创作。</p>
       </header>
-      <div id="a-opening" class="vesper-story-scene">
-        <figure class="vesper-story-art">
-          <img src="assets/hp34-a-bus.webp" alt="罗宾坐在公司班车上，望着窗外的魔法供能轨道" width="1672" height="941" loading="lazy">
-        </figure>
-        <div class="vesper-story-copy">
-          <p>还是平常那辆班车。群里都在问几点抽奖，罗宾坐在窗边，看着路口的供能纹一道道亮起来。</p>
-          <p>下车时有人撞了一下罗宾的肩膀。地上落着一枚旧硬币。罗宾捡起来想叫住那个人，暗红围巾已经消失在人群里。</p>
-          <p>台上的老板已经说到「感谢每一个人」。年会上有人拍手，有人悄悄起身去添饮料。罗宾也鼓了掌，心里没什么波澜。散场时，口袋里的硬币磕到了扶手。</p>
-        </div>
+      <div class="position-layout">
+        <article class="position-intro">
+          <h3>在人人都用魔法的城市，做一件自己的作品</h3>
+          <p>魔法已经成了这座城的日常。人们照常上班、通勤、参加年会，也为了术式、创作和署名争论。玩家的工作和关系都从这些生活场景里展开。</p>
+        </article>
+        <dl class="position-anchors">
+          <div><dt>工作室</dt><dd>收取三种资源，维持成长与出勤。</dd></div>
+          <div><dt>签约魔法师</dt><dd>培养不同专长的合作伙伴。</dd></div>
+          <div><dt>街区实地试作</dt><dd>从街区委托推进职业历程。</dd></div>
+          <div><dt>私人邀约</dt><dd>在城市寻访和私人相处中发展关系。</dd></div>
+        </dl>
       </div>
-      <div class="vesper-story-scene short-scene">
-        <figure class="vesper-story-art">
-          <img src="assets/hp34-a-gala.webp" alt="年会老板在舞台上发言，幕边术具投出几面浮帆" width="1672" height="941" loading="lazy">
-        </figure>
-        <div class="vesper-story-copy">
-          <h3>还币的人</h3>
-          <p>罗宾把硬币交给值班台。同事认出那是早年给试映机用的凭证，顺手调出了那台老机器上留的一段工位记录。</p>
-          <p>里面有人说「给后台留一盏，我还在里面」。罗宾听过这个声音。值班同事说，来取东西的人经常在末班车走后才下班。</p>
-          <a class="action" href="#a-long">读首作剧情和 GOV 推进</a>
+    </section>
+
+    <section id="a-story" class="chapter story-band proposal-chapter">
+      <div class="wrap">
+        <header class="chapter-heading">
+          <h2>前期剧情</h2>
+          <p>公司年会序章</p>
+        </header>
+        <ol id="a-opening" class="story-timeline">
+          <li>
+            <figure><img src="assets/hp34-a-bus.webp" alt="开往年会的公司班车，车窗外有魔法供能轨道" width="1672" height="941" loading="lazy"></figure>
+            <div class="story-timeline-copy">
+              <h3>和平常一样的班车</h3>
+              <p>你是幻境公司的一个普通员工，像往常一样坐班车。今天去的是公司年会。车里的同事在说话，车外的灯亮得像圣诞节，你很安静。</p>
+            </div>
+          </li>
+          <li>
+            <figure><img src="assets/hp34-a-coin.webp" alt="班车到站后的路边，一枚硬币落在地面" width="1672" height="941" loading="lazy"></figure>
+            <div class="story-timeline-copy">
+              <h3>擦肩，和一枚硬币</h3>
+              <p>下车后，有个人和你撞了一下。你看见地上有一枚硬币，捡起来，想还给对方。抬头时，人已经不见了。你把硬币揣进口袋，继续朝会场走。</p>
+              <p class="plot-note"><strong>暗线</strong>　擦肩的人是一位大魔法师，玩家此时还不知道。</p>
+            </div>
+          </li>
+          <li>
+            <figure><img src="assets/hp34-a-gala.webp" alt="年会热闹的礼堂与正在发言的老板" width="1672" height="941" loading="lazy"></figure>
+            <div class="story-timeline-copy">
+              <h3>年会照常开始</h3>
+              <p>会场热闹得像过节。老板上台说起这一年的感想。你坐在人群里听着，心里没什么波澜。</p>
+            </div>
+          </li>
+        </ol>
+        <div id="a-long" class="plot-target">
+          <h3>后续故事目标</h3>
+          <p>玩家逐步走向自己的第一件独立幻境。硬币的来历、哪些人最早加入、年会到首作之间的事件待定。</p>
         </div>
       </div>
     </section>
 
-    <section id="a-long" class="chapter wrap vesper-story">
-      <header class="chapter-heading">
-        <h2>末班车开门以后</h2>
-        <p>罗宾的第一件独立幻境。用 GOV 的工作室收取、签约魔法师培养、章节探索推进故事。</p>
-      </header>
-      <div class="vesper-story-scene">
-        <figure class="vesper-story-art">
-          <img src="assets/hp34-a-show.webp" alt="小剧场试映罗宾的首作，幻境里开着一扇电车门" width="1672" height="941" loading="lazy">
-        </figure>
-        <div class="vesper-story-copy">
-          <h3>能不能借你这个晚场</h3>
-          <p>罗宾想把试映里那句留灯提醒，写成夜班乘客等车的故事。亚瑟熟悉老站的夜班路线，愿意带她去看。埃莉诺肯加入，因为这次素材用途写进了工单，出了问题有明确的负责人与签章。</p>
-          <p>他们沿章节去了旧站和候车室。修缮单上那个工位号，跟年会上留下的记录对得上。直到首作首映，罗宾才在观众递来的卢米纳旧节目单上，又看见这个工位号和「长明者」三个字。</p>
-        </div>
-      </div>
-      <ol class="vesper-flow">
-        <li><h3>工作室收取</h3><p>魅力产研习券，智力产标准魔力。精神决定一次征集量，消耗等量标准魔力换试作凭证。</p><p>Castle</p></li>
-        <li><h3>培养签约魔法师</h3><p>研习券给选中的签约魔法师升级。四维成长回到产出和探索，也会提高这名角色的出战战力。</p><p>Wardens</p></li>
-        <li><h3>走章节节点</h3><p>去旧站和候车室。普通节点消耗试作凭证，力量越高，消耗越低。</p><p>Explore</p></li>
-        <li><h3>打章末，回城结算</h3><p>章末看所选签约魔法师的个人战力。完成章节获得研习券和威望，罗宾取得首映时段。</p><p>Chapter Boss · Story Missions</p></li>
-      </ol>
+    <section id="a-cast" class="chapter wrap lore-world proposal-chapter" aria-labelledby="a-cast-title">
+      <header class="chapter-heading"><h2 id="a-cast-title">核心人物</h2></header>
+      <article class="cast-lead">
+        <h3>玩家主角</h3>
+        <p>在幻境公司上班的普通员工。前期从一场公司年会进入故事。</p>
+        <small>海外市场角色，英文姓名待核对。</small>
+      </article>
+          <dl class="lore-cast">
+            <div><dt>埃莉诺·维尔 <span lang="en">Eleanor Vale</span> <span>授权顾问</span></dt><dd>曾因依赖自动术式遭受职业挫折。如今她会逐项复核草案，替获准的使用范围签字。</dd></div>
+            <div><dt>亚瑟·里德 <span lang="en">Arthur Reed</span> <span>夜间运营师</span></dt><dd>熟悉晚班通勤的人和他们的路线，负责夜间设施与街区委托。</dd></div>
+            <div><dt>朱利安·哈特 <span lang="en">Julian Hart</span> <span>独立创作者</span></dt><dd>用使徒制作幻境，作品能上平台，团队署名和人物形象授权还要他亲自去谈。</dd></div>
+            <div><dt>卢西恩·阿什福德 <span lang="en">Lucien Ashford</span> <span>工房同行</span></dt><dd>把修改图和原图一起留档。出勤之前，他会问清谁操作、谁回访、工单写谁的名字。</dd></div>
+            <div><dt>阿德里安·布莱克韦尔 <span lang="en">Adrian Blackwell</span> <span>学院天才</span></dt><dd>术式竞技的能手，还没察觉导师和家族为他承担了多少代价。</dd></div>
+            <div><dt>克拉拉·沃斯 <span lang="en">Clara Voss</span> <span>监察官</span></dt><dd>核查术式、许可和事故档案，按签过的承诺追究责任。</dd></div>
+          </dl>
 
-      <div class="vesper-demo" id="a-gov-demo">
-        <h3>试玩 GOV 首章流程</h3>
-        <p class="demo-caption">以下数值和章节事件为网页演示。正式产出、消耗、首领门槛和解锁顺序以实机或配置为准。</p>
-        <dl class="wallet">
-          <div><dt>研习券</dt><dd><b data-gov-value="study">10</b></dd></div>
-          <div><dt>标准魔力</dt><dd><b data-gov-value="magic">2</b></dd></div>
-          <div><dt>试作凭证</dt><dd><b data-gov-value="passes">3</b></dd></div>
-          <div><dt>威望</dt><dd><b data-gov-value="prestige">0</b></dd></div>
-        </dl>
-        <div class="gov-step">
-          <h4>工房账台</h4>
-          <div class="game-actions">
-            <button type="button" data-gov-action="study">收研习券</button>
-            <button type="button" data-gov-action="magic">收标准魔力</button>
-            <button type="button" data-gov-action="recruit">征集试作凭证</button>
-          </div>
+    </section>
+
+    <section class="chapter systems-world" id="a-systems" aria-labelledby="a-systems-title">
+      <div class="wrap">
+        <header class="chapter-heading">
+          <h2 id="a-systems-title">四个核心玩法包装</h2>
+          <p>维斯珀沿用 GOV 的资源经营、伙伴培养、章节探索、关系养成。四项玩法的输入和回报落在同一套成长循环里。</p>
+        </header>
+        <div class="package-cards">
+          <article><p class="system-name" lang="en">Castle</p><h3>工作室</h3><p>在工作室按各资源的次数收取。魅力产研习券，智力产标准魔力，精神决定征集多少试作凭证。</p><p>研习券交给签约魔法师，每征集 1 张试作凭证要用 1 标准魔力。</p></article>
+          <article><p class="system-name" lang="en">Wardens</p><h3>签约魔法师</h3><p>选择一位伙伴消耗研习券升级。天赋、书籍、突破、光环和羁绊提供进一步成长。</p><p>伙伴四维回到工作室产出和章节推进。章末出战看这位伙伴的个人战力。</p></article>
+          <article><p class="system-name" lang="en">Exploration</p><h3>街区实地试作</h3><p>带试作凭证推进街区章节。普通节点消耗凭证，力量影响损耗，章末由出战伙伴挑战首领。</p><p>章节和主线任务结算资源与威望，推动下一段职业历程。</p></article>
+          <article><p class="system-name" lang="en">Lovers</p><h3>私人邀约</h3><p>在城市寻访中认识人物，再通过私人邀约和相处积累亲密。</p><p>关系带来的羁绊回流到对应伙伴。职业签约和私人关系各有自己的进度。</p></article>
         </div>
-        <div class="gov-step">
-          <h4>签约魔法师</h4>
-          <label class="gov-warden">选择角色
-            <select data-gov-warden>
-              <option value="arthur">亚瑟·里德 · Arthur Reed</option>
-              <option value="eleanor">埃莉诺·维尔 · Eleanor Vale</option>
-            </select>
-          </label>
-          <p class="gov-attributes" data-gov-attributes></p>
-          <div class="game-actions"><button type="button" data-gov-action="train">消耗 18 研习券 · 升一级</button></div>
-        </div>
-        <div class="gov-step">
-          <h4>首章 · 末班车开门以后</h4>
-          <p class="gov-node" data-gov-node></p>
-          <div class="game-actions">
-            <button type="button" data-gov-action="explore">推进普通节点</button>
-            <button type="button" data-gov-action="boss" hidden>挑战章末首领</button>
-            <button type="button" data-gov-action="reset">重开演示</button>
-          </div>
-        </div>
-        <p class="game-log" aria-live="polite">去工房账台收取资源。</p>
-        <noscript>开启 JavaScript 可操作 GOV 流程演示。</noscript>
+
+        <section class="systems-block" id="a-game" aria-labelledby="a-resources-title">
+          <h3 id="a-resources-title">工房账台的三种资源</h3>
+          <dl class="systems-resources">
+            <div><dt>研习券</dt><dd><strong>由魅力产出</strong><span>在伙伴工位安排培养。顾问与伙伴变强后，整体生产和实地试作随之受益。</span></dd></div>
+            <div><dt>标准魔力</dt><dd><strong>由智力产出</strong><span>用于征集试作凭证，也可在城市寻访中补充幸运值。账上有多少供能，决定接下来能安排多少活动。</span></dd></div>
+            <div><dt>试作凭证</dt><dd><strong>由精神征集并消耗标准魔力</strong><span>带去街区实地试作。力量降低探索消耗，交付与进度奖励再支持下一轮收取、培养和出勤。</span></dd></div>
+          </dl>
+          <p class="systems-note">原包装的工作室每收取 1 试作凭证消耗 1 标准魔力。正式公式、开放等级与活动投放以配置为准。</p>
+        </section>
+
+        <section class="systems-block" id="a-gov" aria-labelledby="a-gov-title">
+          <h3 id="a-gov-title">维斯珀的 14 项玩法包装</h3>
+          <div class="systems-ledger-head" aria-hidden="true"><span>玩法</span><span>玩家去哪、做什么</span><span>产出和下一步</span></div>
+          <dl class="systems-ledger">
+            <div><dt>工作室 <span lang="en">Castle</span></dt><dd><span>回工房账台收取研习券与标准魔力，拨出供能征集试作凭证。</span><span>研习券培养伙伴，试作凭证支持出勤。</span></dd></div>
+            <div><dt>签约魔法师 <span lang="en">Wardens</span></dt><dd><span>在伙伴工位消耗研习券培养，使用天赋、书籍、突破、光环与羁绊成长。</span><span>四维累积为团队实力，带回生产和探索。</span></dd></div>
+            <div><dt>街区实地试作 <span lang="en">Exploration</span></dt><dd><span>从工房领单，带试作凭证去街区，处理设施、内容或人手问题。</span><span>力量降低探索消耗。章节首领与主线奖励推进解锁。</span></dd></div>
+            <div><dt>私人邀约 <span lang="en">Lovers</span></dt><dd><span>在寻访中认识人物，之后发私人邀约。通过约会积累亲密。</span><span>亲密推进关系，羁绊增益对应的伙伴属性。</span></dd></div>
+            <div><dt>门生与合作传承 <span lang="en">Family</span></dt><dd><span>长期家庭线保留培养后代至成年及联姻的流程。门生是待确认的主题替代。</span><span>培养与联姻提供长期属性。职业签约从伙伴工位单独办理。</span></dd></div>
+            <div><dt>城市寻访 <span lang="en">Masquerade</span></dt><dd><span>用寻访次数走访城市，可消耗标准魔力补充幸运值。</span><span>邂逅人物或获得培养道具，后续可以继续交往和培养。</span></dd></div>
+            <div><dt>术式竞技 <span lang="en">Arena</span></dt><dd><span>选签约魔法师参加术式对抗，安排竞技技能与增益。</span><span>表现由英雄总属性、技能和增益决定。</span></dd></div>
+            <div><dt>公共术式研究院 <span lang="en">Conclave</span></dt><dd><span>在研究院推进四属性的全局印记。</span><span>为英雄与部分培养道具提供增益。</span></dd></div>
+            <div><dt>城市使徒 <span lang="en">Familiars</span></dt><dd><span>收集使徒、安排培养，提升使徒的特性。</span><span>成长效果回到英雄属性。</span></dd></div>
+            <div><dt>行业协会 <span lang="en">Guild</span></dt><dd><span>向协会贡献，参加协作和竞争活动。</span><span>成员的贡献、协作和竞争计入协会进展。</span></dd></div>
+            <div><dt>城市影响力 <span lang="en">Rankings</span></dt><dd><span>在城市榜上追踪当期项目和自身进度。</span><span>实力成长、资源消耗和亲密度等表现进入周期榜单。</span></dd></div>
+            <div><dt>执照等级 <span lang="en">Lord Level</span></dt><dd><span>沿职业历程积累威望，提升执照等级。</span><span>影响资源收取次数及部分功能开放。</span></dd></div>
+            <div><dt>职业历程 <span lang="en">Main Quest</span></dt><dd><span>按职业任务串起收取、培养、探索、社交和竞技。</span><span>阶段奖励支持下一轮成长。</span></dd></div>
+            <div><dt>幻境电影节 <span>活动与外观</span></dt><dd><span>参加季节活动、限时召集和外观主题活动。</span><span>活动投放外观和养成资源，开放条件随正式版本核对。</span></dd></div>
+          </dl>
+        </section>
       </div>
     </section>
 
     <section id="a-world" class="chapter world-pane lore-world" aria-labelledby="a-world-title">
       <div class="wrap">
         <header class="chapter-heading">
-          <h2 id="a-world-title">维斯珀的魔法怎样进入日常</h2>
+          <h2 id="a-world-title">世界概念 · 维斯珀</h2>
           <p>玻璃办公楼旁还留着古老学院和家族旧馆。面包店用温存术给刚出炉的面包保温，阳台的风符像一台家电，纸鸢使徒在街区投递。通勤的人照样查站牌、赶末班车、在檐下躲雨。</p>
         </header>
         <figure class="lore-city">
@@ -187,21 +216,9 @@
           <p class="lore-rule-note">企业经营模型、算力与魔力设施，公共许可由独立机构核发。街区工房给新手提供低风险试作的入口。</p>
         </section>
 
-        <section id="a-cast" class="lore-section" aria-labelledby="a-cast-title">
-          <h3 id="a-cast-title">在街区会遇见的人</h3>
-          <dl class="lore-cast">
-            <div><dt>埃莉诺·维尔 <span>授权顾问</span></dt><dd>曾因依赖自动术式遭受职业挫折。如今她会逐项复核草案，替获准的使用范围签字。</dd></div>
-            <div><dt>亚瑟·里德 <span>夜间运营师</span></dt><dd>熟悉晚班通勤的人和他们的路线，负责夜间设施与街区委托。</dd></div>
-            <div><dt>朱利安·哈特 <span>独立创作者</span></dt><dd>用使徒制作幻境，作品能上平台，团队署名和人物形象授权还要他亲自去谈。</dd></div>
-            <div><dt>卢西恩·阿什福德 <span>工房同行</span></dt><dd>把修改图和原图一起留档。出勤之前，他会问清谁操作、谁回访、工单写谁的名字。</dd></div>
-            <div><dt>阿德里安·布莱克韦尔 <span>学院天才</span></dt><dd>术式竞技的能手，还没察觉导师和家族为他承担了多少代价。</dd></div>
-            <div><dt>克拉拉·沃斯 <span>监察官</span></dt><dd>核查术式、许可和事故档案，按签过的承诺追究责任。</dd></div>
-          </dl>
-        </section>
-
         <aside class="lore-legend" aria-labelledby="a-legend-question">
           <h3 id="a-legend-question">当所有人都认识长明者</h3>
-          <p>魔镜播过他的直播，印有他头像的宣传牌也出现在街上。要查清一处术式当年由谁完成，得找工单和真实签章。一场年会后留下的硬币，会让玩家第一次顺着这些痕迹去找人。</p>
+          <p>魔镜播过他的直播，印有他头像的宣传牌也出现在街上。要查清一处术式当年由谁完成，得找工单和真实签章。</p>
           <details id="a-legend" class="story-detail">
             <summary>长明者的三段历史 · 含剧透</summary>
             <ol class="lore-legend-history">
@@ -209,117 +226,19 @@
               <li><strong>历代真人</strong>　后来多位真人沿用同一个名字、形象和标志术式。卢西恩是上一任真人长明者。他还在街区接活，工单写的是自己的名字。</li>
               <li><strong>今日的长明者</strong>　公司运营的生成式形象继承了声音、动作和常用措辞。宣传用名、形象授权和真实执照分别留档。</li>
             </ol>
-            <p>玩家逐渐对照试映记录、真实签章与旧工作影像，才有机会确认年会门口遇见的是谁。</p>
           </details>
         </aside>
         <a class="archive-link" href="archive-v32.html#a-world">查看早期世界图册</a>
       </div>
     </section>
 
-    <section class="chapter systems-world" id="a-systems" aria-labelledby="a-systems-title">
-      <div class="wrap">
-        <header class="chapter-heading">
-          <h2 id="a-systems-title">从一间工作室做到整座城</h2>
-          <p>接一份能做的活，带对人和术具出门，把交付带回做成下一次的本事。独立幻境是这份职业的第一件作品。</p>
-        </header>
-        <div class="systems-feature">
-          <figure>
-            <img src="assets/hp34-a-studio.webp" alt="维斯珀的幻境工作台上有可调的镜头、灯光与声音术具，制作人员在边上核对" width="1672" height="941" loading="lazy" decoding="async">
-            <figcaption>制作场景概念 · 独立幻境的末次联调</figcaption>
-          </figure>
-          <div class="systems-feature-copy">
-            <h3>眼下能试玩的工作</h3>
-            <p>罗宾在试映后做第一件独立幻境。玩家在工房收取资源，培养签约魔法师，推进章节并结算，剧情随进度展开。</p>
-            <a class="action" href="#a-long">去工作室试玩</a>
-          </div>
-        </div>
-
-        <section class="systems-block" id="a-game" aria-labelledby="a-resources-title">
-          <h3 id="a-resources-title">工房账台的三种资源</h3>
-          <dl class="systems-resources">
-            <div><dt>研习券</dt><dd><strong>由魅力产出</strong><span>在伙伴工位安排培养。顾问与伙伴变强后，整体生产和实地试作随之受益。</span></dd></div>
-            <div><dt>标准魔力</dt><dd><strong>由智力产出</strong><span>用于征集试作凭证，也可在城市寻访中补充幸运值。账上有多少供能，决定接下来能安排多少活动。</span></dd></div>
-            <div><dt>试作凭证</dt><dd><strong>由精神征集并消耗标准魔力</strong><span>带去街区实地试作。力量降低探索消耗，交付与进度奖励再支持下一轮收取、培养和出勤。</span></dd></div>
-          </dl>
-          <p class="systems-note">原包装的工作室每收取 1 试作凭证消耗 1 标准魔力。正式公式、开放等级与活动投放以配置为准。</p>
-        </section>
-
-        <section class="systems-block" aria-labelledby="a-stations-title">
-          <h3 id="a-stations-title">工作室里，四个地方各有用处</h3>
-          <p class="systems-note">工作室的中期空间提案。首作可从本页的 GOV 演示进入。</p>
-          <ol class="systems-stations">
-            <li>
-              <h4>账台 · 收供能和研习</h4>
-              <p>收取研习券和标准魔力。要出勤，先从供能划一笔征集试作凭证。</p>
-              <a href="#a-game">查看三资源流转</a>
-            </li>
-            <li>
-              <h4>伙伴工位 · 专长跟着人出门</h4>
-              <p>用研习券培养签约魔法师。亚瑟的力量成长回到探索消耗，个人战力用来挑战章末首领。剧情表现为他熟悉夜班路线。</p>
-              <a href="#a-cast">查看街区伙伴</a>
-            </li>
-            <li>
-              <h4>制作台 · 把草案调到可用</h4>
-              <p>罗宾在这里看片、收集授权，完成首作。制作台是剧情发生的地点，按相关章节和任务的进度更新。</p>
-              <a href="#a-long">查看首作章节</a>
-            </li>
-            <li>
-              <h4>出勤板 · 把回执带回来</h4>
-              <p>结算试作凭证，带对伙伴和术具去现场。回执记录交付，留下材料、经验或新的委托资格。</p>
-              <a href="#a-gov">查看探索玩法包装</a>
-            </li>
-          </ol>
-        </section>
-
-        <section class="systems-block" aria-labelledby="a-work-title">
-          <h3 id="a-work-title">三段职业进程</h3>
-          <p class="systems-note">以下街区与行业任务为后续玩法设想。</p>
-          <ol class="systems-stages">
-            <li><h4>工作室 · 做出第一件独立幻境</h4><p>用同事授权的素材和有限的设备时段做试演，回看现场结果，调整承担得起的方案。首作留下交付记录、署名和合作分工。</p></li>
-            <li><h4>街区 · 用上一次交付去接下一单</h4><p>用试作凭证推进街区普通节点。亚瑟带路，埃莉诺复核公共术式许可。力量降低普通节点消耗，结算留下研习券和威望，回工房开启下一轮。</p></li>
-            <li><h4>行业 · 自己决定作品怎样出去</h4><p>随着执照和交付记录积累，可以试更大的场地，加入行业协会的协作项目，或送幻境去电影节。经纪公司能提供发行机会，创作者用完整署名和授权记录谈条件。</p></li>
-          </ol>
-          <dl class="systems-roles">
-            <div><dt>亚瑟 · 夜间运营师</dt><dd>在剧情里带队走雨天线路。培养后提高四维，对应普通探索消耗、工作室收益与出战战力。</dd></div>
-            <div><dt>埃莉诺 · 授权顾问</dt><dd>带她去复核挂点、时段和通行余量。她只在方案可用的范围内签发，交付记录留下实际核过的权限。</dd></div>
-            <div><dt>朱利安 · 独立创作者</dt><dd>可以约他和团队一起重做一个短剧片段。把素材授权、分工和署名说清楚，他才有理由加入试作。</dd></div>
-          </dl>
-        </section>
-
-        <section class="systems-block" id="a-gov" aria-labelledby="a-gov-title">
-          <h3 id="a-gov-title">维斯珀的 14 项玩法包装</h3>
-          <div class="systems-ledger-head" aria-hidden="true"><span>玩法</span><span>玩家去哪、做什么</span><span>产出和下一步</span></div>
-          <dl class="systems-ledger">
-            <div><dt>工作室 <span lang="en">Castle</span></dt><dd><span>回工房账台收取研习券与标准魔力，拨出供能征集试作凭证。</span><span>研习券培养伙伴，试作凭证支持出勤。</span></dd></div>
-            <div><dt>签约魔法师 <span lang="en">Wardens</span></dt><dd><span>在伙伴工位消耗研习券培养，使用天赋、书籍、突破、光环与羁绊成长。</span><span>四维累积为团队实力，带回生产和探索。</span></dd></div>
-            <div><dt>街区实地试作 <span lang="en">Exploration</span></dt><dd><span>从工房领单，带试作凭证去街区，处理设施、内容或人手问题。</span><span>力量降低探索消耗。章节首领与主线奖励推进解锁。</span></dd></div>
-            <div><dt>私人邀约 <span lang="en">Lovers</span></dt><dd><span>在寻访中认识人物，之后发私人邀约。通过约会积累亲密。</span><span>亲密推进关系，羁绊增益对应的伙伴属性。</span></dd></div>
-            <div><dt>门生与合作传承 <span lang="en">Family</span></dt><dd><span>长期家庭线保留培养后代至成年及联姻的流程。门生是待确认的主题替代。</span><span>培养与联姻提供长期属性。职业签约从伙伴工位单独办理。</span></dd></div>
-            <div><dt>城市寻访 <span lang="en">Masquerade</span></dt><dd><span>用寻访次数走访城市，可消耗标准魔力补充幸运值。</span><span>邂逅人物或获得培养道具，后续可以继续交往和培养。</span></dd></div>
-            <div><dt>术式竞技 <span lang="en">Arena</span></dt><dd><span>选签约魔法师参加术式对抗，安排竞技技能与增益。</span><span>表现由英雄总属性、技能和增益决定。</span></dd></div>
-            <div><dt>公共术式研究院 <span lang="en">Conclave</span></dt><dd><span>在研究院推进四属性的全局印记。</span><span>为英雄与部分培养道具提供增益。</span></dd></div>
-            <div><dt>城市使徒 <span lang="en">Familiars</span></dt><dd><span>收集使徒、安排培养，提升使徒的特性。</span><span>成长效果回到英雄属性。</span></dd></div>
-            <div><dt>行业协会 <span lang="en">Guild</span></dt><dd><span>向协会贡献，参加协作和竞争活动。</span><span>成员的贡献、协作和竞争计入协会进展。</span></dd></div>
-            <div><dt>城市影响力 <span lang="en">Rankings</span></dt><dd><span>在城市榜上追踪当期项目和自身进度。</span><span>实力成长、资源消耗和亲密度等表现进入周期榜单。</span></dd></div>
-            <div><dt>执照等级 <span lang="en">Lord Level</span></dt><dd><span>沿职业历程积累威望，提升执照等级。</span><span>影响资源收取次数及部分功能开放。</span></dd></div>
-            <div><dt>职业历程 <span lang="en">Main Quest</span></dt><dd><span>按职业任务串起收取、培养、探索、社交和竞技。</span><span>阶段奖励支持下一轮成长。</span></dd></div>
-            <div><dt>幻境电影节 <span>活动与外观</span></dt><dd><span>参加季节活动、限时召集和外观主题活动。</span><span>活动投放外观和养成资源，开放条件随正式版本核对。</span></dd></div>
-          </dl>
-        </section>
-      </div>
-    </section>
-
     <section id="a-dossier" class="chapter concept-band vesper-gallery">
       <div class="wrap">
         <header class="chapter-heading">
-          <h2>维斯珀人物与场景</h2>
-          <p>同一套角色服装和道具，从年会接到工房。点图可看细节。</p>
+          <h2>人物与场景美术</h2>
+          <p>现有概念图展示维斯珀街景、班车和公司年会。人物造型以视觉参考呈现。</p>
         </header>
         <div class="plates">
-          <button type="button" class="plate plate-cast" data-plate="a-cast" data-caption="自左至右是罗宾·默瑟（Robin Mercer，暂名）、灯位同事周宁、音效同事林澈，以及班车站的陌生人。">
-            <img src="assets/hp34-a-cast.webp" alt="四组统一人物设定，以不同服装、道具、发型区分" width="1672" height="941" loading="lazy">
-            <span>首章人物设定</span>
-          </button>
           <button type="button" class="plate plate-city" data-plate="a-city" data-caption="魔力沿电车线路供能。广场里的幻境试演由独立术具维持。">
             <img src="assets/hp34-a-city.webp" alt="当代魔法城市电车线及广场上的鲸状幻境" width="1672" height="941" loading="lazy">
             <span>维斯珀的冬夜</span>
@@ -336,13 +255,9 @@
             <img src="assets/hp34-a-gala.webp" alt="年会台上方有舞台灯生成的浮帆幻境" width="1672" height="941" loading="lazy">
             <span>公司年会</span>
           </button>
-          <button type="button" class="plate plate-studio" data-plate="a-studio" data-caption="首作制作场景，灯位和收音各有工位。">
-            <img src="assets/hp34-a-studio.webp" alt="主角、周宁、林澈同台制作，三个作品工位各有术具" width="1672" height="941" loading="lazy">
-            <span>两晚的工作台</span>
-          </button>
-          <button type="button" class="plate plate-show" data-plate="a-show" data-caption="独立幻境首映。舞台术具在小剧场里投出末班电车的车门与站台。">
-            <img src="assets/hp34-a-show.webp" alt="试映中的站台、车门与幻境灯光" width="1672" height="941" loading="lazy">
-            <span>首作 · 末班车开门以后</span>
+          <button type="button" class="plate plate-eras" data-plate="a-eras" data-caption="原图册概念 · 维斯珀四个技术时代在同一座城市留下印记。">
+            <img src="assets/vesper-four-eras-v32.webp" alt="维斯珀四个技术时代概念图" width="1672" height="941" loading="lazy">
+            <span>四个技术时代</span>
           </button>
         </div>
         <a class="archive-link" href="archive-v32.html#a-world">查阅 1A 早期设定图册</a>
@@ -411,7 +326,7 @@
   </main>
 
   <footer class="site-footer wrap">
-    <span>HP · 维斯珀 GOV 包装 V3.5</span>
+    <span>HP · 维斯珀提案 V3.6</span>
     <a href="archive-v32.html">早期试作档案</a>
   </footer>
 
