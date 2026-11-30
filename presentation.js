@@ -1,6 +1,28 @@
 const header = document.querySelector('.top');
 const tabs = [...document.querySelectorAll('.tabs a')];
 const chapterNav = document.querySelector('.chapter-nav');
+const quickNav = document.querySelector('.quick-nav');
+const chapterMenu = document.querySelector('.chapter-menu');
+const primarySections = {
+  a: ['a-story', 'a-opening', 'a-long'],
+  b: ['b-story', 'b-try', 'b-opening'],
+  c: ['c-story', 'c-try', 'c-opening'],
+  d: ['d-story', 'd-try', 'd-opening'],
+};
+
+chapterMenu.addEventListener('click', event => {
+  if (event.target.closest('a')) {
+    chapterMenu.open = false;
+    chapterMenu.querySelector('summary').focus({preventScroll: true});
+  }
+});
+header.addEventListener('keydown', event => {
+  if (event.key === 'Escape' && chapterMenu.open) {
+    chapterMenu.open = false;
+    chapterMenu.querySelector('summary').focus();
+  }
+});
+chapterMenu.closest('.page-navigation').hidden = false;
 const panels = [...document.querySelectorAll('.direction')];
 let currentPanel;
 
@@ -9,7 +31,7 @@ new ResizeObserver(() => {
 }).observe(header);
 
 function setActiveChapter(id) {
-  for (const anchor of chapterNav.querySelectorAll('a')) {
+  for (const anchor of header.querySelectorAll('.quick-nav a, .chapter-nav a')) {
     if (anchor.hash === '#' + id) anchor.setAttribute('aria-current', 'location');
     else anchor.removeAttribute('aria-current');
   }
@@ -40,7 +62,13 @@ function selectDirection(key) {
     link.textContent = section.dataset.nav;
     return link;
   }));
-  chapterNav.scrollLeft = 0;
+  quickNav.replaceChildren(...primarySections[key].map((id, index) => {
+    const link = document.createElement('a');
+    link.href = '#' + id;
+    link.textContent = ['开场', '试玩', '成长'][index];
+    return link;
+  }));
+  chapterMenu.open = false;
 }
 
 function showLocation() {
@@ -58,7 +86,8 @@ function showLocation() {
     return;
   }
 
-  if (target instanceof HTMLDetailsElement) target.open = true;
+  const enclosingDetails = target.closest('details');
+  if (enclosingDetails) enclosingDetails.open = true;
   requestAnimationFrame(() => {
     target.scrollIntoView({block: 'start', behavior: 'instant'});
     syncActiveChapter();
