@@ -175,3 +175,20 @@
   #a-cast .people p { font-size: .86rem; }
   #a-cast .people .relation { font-size: .78rem; }
 }
+
+.tabs a[aria-disabled="true"] {
+  color: var(--muted, #a1a9b7);
+  opacity: .66;
+  pointer-events: none;
+}
+.tabs .nav-pause-label {
+  display: inline-block;
+  margin-inline-start: .4em;
+  padding: .12em .34em;
+  border: 1px solid currentColor;
+  border-radius: .25em;
+  font-size: .72em;
+  line-height: 1.15;
+  vertical-align: .11em;
+  white-space: nowrap;
+}
