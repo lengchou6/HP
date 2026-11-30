@@ -4,10 +4,10 @@ const chapterNav = document.querySelector('.chapter-nav');
 const quickNav = document.querySelector('.quick-nav');
 const chapterMenu = document.querySelector('.chapter-menu');
 const primarySections = {
-  a: ['a-story', 'a-opening', 'a-long'],
-  b: ['b-story', 'b-try', 'b-opening'],
-  c: ['c-story', 'c-try', 'c-opening'],
-  d: ['d-story', 'd-try', 'd-opening'],
+  a: ['a-story', 'a-opening', 'a-dossier', 'a-long'],
+  b: ['b-story', 'b-try', 'b-dossier', 'b-opening'],
+  c: ['c-story', 'c-try', 'c-dossier', 'c-opening'],
+  d: ['d-story', 'd-try', 'd-dossier', 'd-opening'],
 };
 
 chapterMenu.addEventListener('click', event => {
@@ -65,7 +65,7 @@ function selectDirection(key) {
   quickNav.replaceChildren(...primarySections[key].map((id, index) => {
     const link = document.createElement('a');
     link.href = '#' + id;
-    link.textContent = ['开场', '试玩', '成长'][index];
+    link.textContent = ['开场', '试玩', '图册', '成长'][index];
     return link;
   }));
   chapterMenu.open = false;
