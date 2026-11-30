@@ -1,0 +1,88 @@
+#c-trial-prototype .rival-case {
+  --rival-ink: #372532;
+  --rival-paper: #f7ede0;
+  --rival-vera: #74384b;
+  --rival-crew: #1f625c;
+  --rival-brass: #95755a;
+  border-block-start: 1px solid #bc9e82;
+  padding-block-start: 14px;
+  margin-block: 14px 20px;
+  color: var(--rival-ink);
+}
+
+#c-trial-prototype .rival-case[hidden],
+#c-trial-prototype .rival-case [hidden],
+#c-trial-start-third[hidden] { display: none; }
+
+#c-trial-prototype .rival-case-intro {
+  margin-block: 6px 12px;
+}
+
+#c-trial-prototype .rival-sluice-map {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  padding: 10px;
+  border: 1px solid #a28771;
+  border-radius: 12px;
+  background: repeating-linear-gradient(167deg, #e8eee8 0 7px, #e3eae5 7px 13px);
+}
+
+#c-trial-prototype .rival-gate {
+  display: flex;
+  flex-direction: column;
+  align-items: start;
+  align-content: start;
+  color: var(--rival-ink);
+  background: var(--rival-paper);
+  border: 1px solid #cfbaa3;
+  border-inline-start: 4px solid var(--rival-brass);
+  border-radius: 6px;
+  padding: 10px;
+}
+
+#c-trial-prototype .rival-gate[data-crew="player"] {
+  border-inline-start-color: var(--rival-crew);
+  background: #e9f0e7;
+}
+#c-trial-prototype .rival-gate[data-crew="vera"] {
+  border-inline-start-color: var(--rival-vera);
+  background: #f4e3e1;
+}
+
+#c-trial-prototype .rival-gate p {
+  margin-block: 4px 9px;
+  color: var(--rival-ink);
+  line-height: 1.5;
+}
+
+#c-trial-prototype .rival-gate button {
+  margin: auto 0 0;
+}
+
+#c-trial-prototype .rival-case-options {
+  margin-block: 10px;
+}
+
+#c-trial-prototype .rival-case-status {
+  margin-block: 10px 0;
+  padding: 9px 12px;
+  border-inline-start: 3px solid var(--rival-brass);
+  background: #f1e5d6;
+}
+
+#c-trial-prototype .rival-case button,
+#c-trial-start-third {
+  min-height: 44px;
+  white-space: normal;
+}
+
+#c-trial-prototype .rival-case button:focus-visible,
+#c-trial-start-third:focus-visible {
+  outline: 3px solid #3e536a;
+  outline-offset: 2px;
+}
+
+@media (max-width: 570px) {
+  #c-trial-prototype .rival-sluice-map { grid-template-columns: minmax(0, 1fr); }
+}

@@ -3,7 +3,7 @@
   const initialState = () => ({
     step: 'lamp', contract: '未约出勤', dew: 0, beacons: 0, starlight: 0,
     trained: false, route: null, lamp: '雪站羽灯熄灭', manor: '门厅空置',
-    invitation: null, privateReply: null,
+    invitation: null, privateReply: null, siteIndex: 0,
   });
 
   const option = (id, label, step, changes) => ({id, label, step, changes});
@@ -11,6 +11,7 @@
   const retry = (id, label, message) => ({id, label, message});
   const first = (title, text, actions) => ({round: '第一轮 · 雪站羽灯', title, text, actions});
   const second = (title, text, actions) => ({round: '第二轮 · 夜车北线', title, text, actions});
+  const third = (title, text, actions) => ({round: '第三轮 · 庄园续约', title, text, actions});
   const routes = {
     lucien: {
       partner: '卢西恩', time: '21:00', cost: 1, dew: 2, starlight: 2,
@@ -31,6 +32,106 @@
       invitationText: '站务员递来标准线路的夜班维护表。这份委托多给一份夜班补给，出勤窗口仍从 22:00 开始。',
     },
   };
+
+  const followups = {
+    lucien: {
+      title: '雪站旧线夜巡',
+      brief: '卢西恩在 21:00 带着夜巡钥匙来。他答应在这一班查完旧线，交班后另有安排。庄园留下的旧线路图能定位东支线，本站可复用既有信标。',
+      cost: 0, dew: 2, starlight: 1, lamp: '东站台重新接进旧线',
+      manor: '旧灯芯与实测夜巡图',
+      arrival: '图上写着「旧室仍通东站台」。先把图纸摊到站务板上，核对之后再决定接哪个端口。',
+      stops: [
+        {id: 'map', label: '站务板', detail: '有图纸夹口', use: '摊开旧线路图', feedback: '图纸已经展开。实测线从这里指向旧铜室。'},
+        {id: 'east', label: '旧铜室', detail: '连接东站台', use: '按图接通东支线', feedback: '东站台的灯依次亮起。卢西恩在自己的时段内完成交班。'},
+        {id: 'sign', label: '广告灯箱', detail: '外壳较新', message: '它接的是店铺线路。沿庄园带来的旧图找东站台端口。'},
+      ],
+      returnText: '站务员同意将你们的实测图放进庄园资料架。下次再巡东线，可以先按图准备接头。',
+      use: '按夜巡图预配旧线接头 · ＋1 信标',
+      ready: '旧线接头已备好。下一张东线工单可以直接领用这枚信标，卢西恩另确认自己可来的时间。',
+      bonus: {beacons: 1}, rewards: '＋2 月露／＋1 星辉',
+    },
+    maeveEarly: {
+      title: '学院早班照明复验',
+      brief: '学院同意让梅芙在 21:00 主持一次复验。她用庄园的温控台制备基准样本，免去现场的备用信标。',
+      cost: 0, dew: 2, starlight: 2, lamp: '新线照明通过学院复验',
+      manor: '温控台与学院复验签注',
+      arrival: '梅芙把两端的实测交给你。先在样本柜复测基准，再去公共灯组验灯，旁边有开着的备用接口。',
+      stops: [
+        {id: 'sample', label: '样本柜', detail: '存放温控基准', use: '用温控台样本复测', feedback: '基准已校正。现在可用同一档位检验公共灯组。'},
+        {id: 'lamp', label: '公共灯组', detail: '学院要求复验', use: '按基准接通并读表', feedback: '两端读数落在公示区间，梅芙以自己的名字签了复验单。'},
+        {id: 'bypass', label: '备用接口', detail: '可临时点亮', message: '这处可应急。复验需要能看见公共灯组的实际读数。'},
+      ],
+      returnText: '学院把可复用的低温基准留给庄园。往后直接用这个标准复测，不必再占用现场的备制时间。',
+      use: '把低温基准列入温控工位 · ＋1 信标',
+      ready: '温控工位按新基准备出一枚信标。梅芙可以向学院申请下一个早窗。',
+      bonus: {beacons: 1}, rewards: '＋2 月露／＋2 星辉',
+    },
+    maeveLate: {
+      title: '北线晚班暖廊',
+      brief: '站务员把暖廊最晚的一班留给你们。梅芙到 22:00 才能到场。备用柜可从庄园领一枚信标，完成交接会补发月露。',
+      cost: 1, dew: 3, starlight: 1, lamp: '暖廊持续照明，夜班完成交接',
+      manor: '旧灯芯与暖廊补给架',
+      arrival: '居民等着从暖廊穿过。先在廊口点灯，让人走到对面，再到补给架和梅芙交接。',
+      stops: [
+        {id: 'shelter', label: '暖廊入口', detail: '有人候行', use: '把备制信标装入灯座', feedback: '暖廊开启，等候的人沿灯带通行。'},
+        {id: 'supply', label: '补给架', detail: '梅芙负责交班', use: '核对夜班补给并封存', feedback: '最后一位晚班乘客已通行。梅芙交给你今天余下的补给。'},
+        {id: 'freight', label: '设备门', detail: '窄口只放设备', message: '设备门供运料，乘客需要暖廊照明。先去廊口。'},
+      ],
+      returnText: '暖廊补给送回庄园，下一次出勤前能备出一枚新的信标。也可以先用星辉练温控，再找早一点的工单。',
+      use: '用 2 月露配制下一班信标',
+      ready: '暖廊带回的补给用进了下一班信标。梅芙可以继续接晚班，也可以另外约温控训练。',
+      bonus: {beacons: 1, dew: -2}, rewards: '＋3 月露／＋1 星辉',
+    },
+  };
+
+  function nextAssignment(state) {
+    const job = followups[state.route];
+    const actions = [];
+    if (job.cost > state.beacons) {
+      actions.push(option('next-beacon', '用 2 月露配制出勤信标', 'assignment', {
+        beacons: state.beacons + 1, dew: state.dew - 2,
+      }));
+    } else {
+      actions.push(option('take', '接单并前往现场', 'site', {beacons: state.beacons - job.cost}));
+    }
+    return third(job.title, job.brief, actions);
+  }
+
+  function workSite(state) {
+    const job = followups[state.route];
+    const complete = state.siteIndex === 2;
+    const siteActions = job.stops.map((stop, index) => {
+      const action = stop.message
+        ? retry(stop.id, '试查' + stop.label, stop.message)
+        : index < state.siteIndex
+          ? blocked(stop.id, stop.use, '已完成')
+          : index > state.siteIndex
+            ? retry(stop.id, stop.use, '先完成现场准备，再操作这一处。')
+            : option(stop.id, stop.use, 'site', {siteIndex: state.siteIndex + 1});
+      return {...action, onSite: true};
+    });
+    const actions = complete
+      ? [...siteActions, option('finish-work', '交接并回庄园 · ' + job.rewards, 'job-return', {
+        dew: state.dew + job.dew, starlight: state.starlight + job.starlight, lamp: job.lamp, manor: job.manor,
+      })]
+      : siteActions;
+    return {
+      ...third(job.title, state.siteIndex ? job.stops[state.siteIndex - 1].feedback : job.arrival, actions),
+      panel: {stops: job.stops, progress: state.siteIndex},
+    };
+  }
+
+  function homeAgain(state) {
+    const job = followups[state.route];
+    const changes = Object.fromEntries(Object.entries(job.bonus).map(([key, amount]) => [key, state[key] + amount]));
+    const actions = [option('apply-asset', job.use, 'week', changes)];
+    if (state.route === 'maeveLate' && !state.trained) {
+      actions.push(option('learn-after', '先和梅芙练温控校验 · 消耗 1 星辉', 'week', {
+        trained: true, starlight: state.starlight - 1, focusedOnTraining: true,
+      }));
+    }
+    return third('把这班的成果带回庄园', job.returnText, actions);
+  }
 
   function order(state, key, label, unavailable) {
     const route = routes[key];
@@ -136,7 +237,15 @@
         option('accept', '答应周末喝茶', 'complete', {privateReply: '应下私人邀约'}),
         option('defer', '等闲下来再另约', 'complete', {privateReply: '保留私人行程'}),
       ]),
-    complete: state => second('庄园有了下一份活', '工作邀请已放进庄园委托簿，' + state.privateReply + '。两张出勤单分别按参与者的名字归档。门厅的旧灯芯还亮着。', []),
+    complete: state => third('翻开庄园委托簿', '工作邀请已放进庄园委托簿，' + state.privateReply + '。按上一班带回来的物件与资料，下一次出勤有自己的安排。', [
+      option('open-third', '查看第三张出勤单', 'assignment'),
+    ]),
+    assignment: nextAssignment,
+    site: workSite,
+    'job-return': homeAgain,
+    week: state => third('下一班已经可以准备', state.focusedOnTraining
+      ? '梅芙练会了温控校验。暖廊补给留在架上，下一班可以商量用新专长改约早窗。'
+      : followups[state.route].ready, []),
   };
 
   const view = state => scenes[state.step](state);
@@ -148,7 +257,7 @@
   }
 
   function restore(history) {
-    if (!Array.isArray(history) || history.length > 20) return {state: initialState(), history: []};
+    if (!Array.isArray(history) || history.length > 48) return {state: initialState(), history: []};
     let state = initialState();
     for (const id of history) {
       const transition = advance(state, id);
@@ -164,6 +273,11 @@
     const feedback = board.querySelector('[data-trial-feedback]');
     const choices = board.querySelector('[data-trial-choices]');
     const reset = board.querySelector('[data-trial-reset]');
+    const site = document.createElement('section');
+    site.className = 'snow-site-panel';
+    site.hidden = true;
+    site.setAttribute('aria-label', '现场工位');
+    choices.before(site);
     const fields = [...board.querySelectorAll('[data-trial-value]')];
     let state = initialState();
     let history = [];
@@ -187,7 +301,7 @@
       title.textContent = current.title;
       feedback.textContent = current.text;
       for (const field of fields) field.textContent = state[field.dataset.trialValue];
-      choices.replaceChildren(...current.actions.map(choice => {
+      const makeChoice = choice => {
         const group = document.createElement('div');
         const button = document.createElement('button');
         button.type = 'button';
@@ -212,7 +326,27 @@
           render(true);
         });
         return group;
-      }));
+      };
+      choices.replaceChildren(...current.actions.filter(choice => !choice.onSite).map(makeChoice));
+      site.hidden = !current.panel;
+      if (current.panel) {
+        const positions = document.createElement('ol');
+        positions.className = 'snow-site-positions';
+        for (const [index, stop] of current.panel.stops.entries()) {
+          const position = document.createElement('li');
+          const label = document.createElement('strong');
+          const detail = document.createElement('small');
+          position.dataset.plug = index < current.panel.progress ? 'on' : 'off';
+          label.textContent = stop.label;
+          detail.textContent = stop.detail;
+          const choice = current.actions.find(action => action.id === stop.id);
+          position.append(label, detail, makeChoice(choice));
+          positions.append(position);
+        }
+        site.replaceChildren(positions);
+      } else {
+        site.replaceChildren();
+      }
       reset.hidden = state.step === 'lamp';
       if (moveFocus) title.focus({preventScroll: true});
     }

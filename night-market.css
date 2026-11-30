@@ -1,0 +1,61 @@
+/* Night market elements layered onto the corridor's existing dispatch map. */
+#dir-a .corridor-nights:has([data-corridor-night="3"]) {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+#dir-a .corridor-trial[data-market="true"] .corridor-map {
+  background: radial-gradient(ellipse at 75% 15%, #46372a 0, transparent 57%), #202b2a;
+}
+
+#dir-a .corridor-trial[data-market="true"] .corridor-diagram {
+  min-height: 255px;
+}
+
+#dir-a .corridor-node.market-ordinary-gate[hidden] { display: none; }
+
+#dir-a .market-ordinary-gate {
+  top: 48%;
+  color: #eae3d4;
+  background: #363733;
+  border-color: #aaa597;
+}
+
+#dir-a .market-ordinary-gate small { color: #e2dece; }
+#dir-a .corridor-trial[data-route="ordinary"] .market-ordinary-gate { border-color: #ffe0ab; }
+
+#dir-a .corridor-trial[data-market="true"] .corridor-track[data-track="ordinary"] {
+  color: #b6b5aa;
+  opacity: .85;
+}
+
+#dir-a .corridor-trial[data-market="true"] .corridor-track[data-track="ordinary"] .corridor-segment {
+  border-color: currentColor;
+}
+
+#dir-a .corridor-trial[data-market="true"][data-mode="open"] .corridor-track[data-track="ordinary"] .corridor-segment {
+  border-style: solid;
+}
+
+#dir-a .corridor-trial[data-market="true"] .corridor-inspection {
+  inset-inline-start: 5%;
+  top: 8%;
+  max-inline-size: 52%;
+  color: #ffe0a0;
+  border-color: #95774a;
+}
+
+#dir-a .corridor-trial[data-market="true"] .corridor-report > li:nth-child(3) {
+  margin-top: 8px;
+}
+
+@media (max-width: 530px) {
+  #dir-a .corridor-nights:has([data-corridor-night="3"]) span {
+    display: block;
+    margin: 1px 0 0;
+  }
+
+  #dir-a .corridor-trial[data-market="true"] .corridor-diagram {
+    min-height: 225px;
+  }
+
+}

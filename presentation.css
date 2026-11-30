@@ -831,3 +831,41 @@ html body[data-theme="a"] {
   #dir-a .vesper-prologue-image { grid-row: 1; }
   #dir-a .vesper-prologue-image img { aspect-ratio: 2; }
 }
+
+#dir-b .snow-site-panel {
+  margin: 1rem 0;
+  padding: clamp(.65rem, 3vw, 1.15rem);
+  border: 1px solid #c7b9ce;
+  border-radius: .9rem;
+  color: #282239;
+  background: #e9e3ef;
+}
+#dir-b .snow-site-positions {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: .75rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+#dir-b .snow-site-positions li {
+  min-width: 0;
+  display: grid;
+  align-content: start;
+  gap: .35rem;
+  padding: .7rem;
+  border: 1px solid #cabdd2;
+  border-top: 3px solid #b9aac6;
+  border-radius: .6rem;
+  background: #f9f5fb;
+}
+#dir-b .snow-site-positions li[data-plug="on"] {
+  border-top-color: #3d6859;
+  background: #e7f1ec;
+}
+#dir-b .snow-site-positions strong { font-size: 1rem; }
+#dir-b .snow-site-positions small { color: #62576a; }
+#dir-b .snow-site-positions button { width: 100%; margin: .25rem 0 0; min-height: 44px; }
+@media (max-width: 600px) {
+  #dir-b .snow-site-positions { grid-template-columns: minmax(0, 1fr); }
+}
