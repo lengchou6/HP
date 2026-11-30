@@ -1,0 +1,52 @@
+
+.vesper-cover-actions { display:flex; flex-wrap:wrap; gap:.55rem; margin-top:1.35rem; }
+.vesper-cover-actions .primary { margin-top:0; }
+.vesper-cover-actions .action:not(.primary) { background:#141d34d9; border-color:#a9a2bc; }
+.cover-a::after { background:linear-gradient(90deg,#10182df8,#10182dd6 27%,#141f364f 54%,#13193500 90%),linear-gradient(0deg,#11192c78,transparent 40%); }
+.vesper-gallery .plates { grid-template-columns:repeat(3,minmax(0,1fr)); }
+.vesper-gallery .plate-cast,.vesper-gallery .plate-show { grid-column:span 2; }
+.vesper-gallery .plate-cast img { aspect-ratio:2.9; object-position:center 28%; }
+.vesper-gallery .plate-show img { aspect-ratio:2.7; object-position:center 56%; }
+.vesper-gallery .plate-city img { height:100%; }
+.vesper-story-scene { display:grid; grid-template-columns:minmax(0,1.35fr) minmax(0,1fr); background:var(--panel); border:1px solid var(--line); border-radius:6px; overflow:hidden; }
+.vesper-story-art img { width:100%; height:100%; object-fit:cover; }
+.vesper-story-copy { align-self:center; padding:clamp(1rem,2.8vw,2.35rem); }
+.vesper-story-copy h3 { font:700 clamp(1.45rem,2.4vw,2.05rem)/1.25 var(--display); }
+.vesper-story-copy p { max-width:38em; color:var(--text); }
+.vesper-story-copy h3 + p,.vesper-story-copy p + p { margin-top:.75rem; }
+.vesper-story-copy .action { margin-top:1rem; }
+.vesper-story-scene.short-scene { margin-top:1rem; }
+.vesper-flow { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); padding:0; gap:.65rem; margin:1.1rem 0 1.4rem; list-style:none; counter-reset: progression; }
+.vesper-flow li { counter-increment:progression; padding:.95rem; border-top:1px solid var(--accent); background:var(--mast); }
+.vesper-flow li::before { content:counter(progression, decimal-leading-zero); color:var(--accent); font-size:.73rem; }
+.vesper-flow h3 { font-size:1.05rem; margin:.25rem 0; }
+.vesper-flow p { font-size:.87rem; }
+.vesper-flow p + p { margin-top:.45rem; color:var(--muted); }
+.vesper-demo { padding:clamp(.88rem,2.2vw,1.65rem); margin-top:1.2rem; background:var(--mast); border:1px solid var(--line); border-radius:6px; }
+.vesper-demo h3 { font:700 clamp(1.45rem,2.4vw,2.05rem)/1.25 var(--display); }
+.vesper-demo .demo-caption { color:var(--muted); font-size:.88rem; margin:.5rem 0 1rem; }
+.vesper-demo .wallet { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:.5rem; }
+.vesper-demo .wallet > div { padding:.65rem; border:1px solid var(--line); background:var(--panel); font-size:.84rem; }
+.vesper-demo .wallet b { display:block; color:var(--accent); font-size:1.4rem; font-variant-numeric:tabular-nums; }
+.vesper-demo .game-actions { display:flex; flex-wrap:wrap; gap:.55rem; margin-top:.85rem; }
+.vesper-demo .game-actions button { min-height:44px; padding:.5em .68em; border:1px solid var(--line); border-radius:4px; background:var(--panel); font-size:.84rem; }
+.vesper-demo .game-actions button:hover { border-color:var(--accent); }
+.vesper-demo .game-log { margin-top:.7rem; color:var(--accent); min-height:1.6em; }
+@media (max-width:870px) { .vesper-flow { grid-template-columns:repeat(2,minmax(0,1fr)); } }
+@media (max-width:720px) {
+  .cover-a::after { background:linear-gradient(0deg,#10182dfa 4%,#10182df0 29%,#141f367b 58%,transparent 90%); }
+  .vesper-story-scene { grid-template-columns:1fr; }
+  .vesper-gallery .plates { grid-template-columns:repeat(2,minmax(0,1fr)); }
+  .vesper-gallery .plate-cast,.vesper-gallery .plate-show { grid-column:1 / -1; }
+  .vesper-gallery .plate-cast img,.vesper-gallery .plate-show img { aspect-ratio:1.8; }
+  .chapter-nav { gap:.5rem .95rem; flex-wrap:wrap; padding-block:.35rem; }
+}
+@media (max-width:390px) { .vesper-flow,.vesper-demo .wallet { grid-template-columns:repeat(2,minmax(0,1fr)); } }
+
+.vesper-demo .wallet dd { margin:0; }
+.gov-step { margin-top:1rem; padding-top:.65rem; border-top:1px solid var(--line); }
+.gov-step h4 { margin:0 0 .45rem; color:var(--text); }
+.gov-step .game-actions { margin-top:.4rem; }
+.gov-warden { display:flex; flex-wrap:wrap; align-items:center; gap:.5rem; font-size:.84rem; }
+.gov-warden select { color:var(--text); background:var(--panel); border:1px solid var(--line); border-radius:4px; padding:.45rem .6rem; font:inherit; min-height:44px; max-width:100%; }
+.gov-attributes,.gov-node { margin-top:.4rem; color:var(--muted); font-size:.85rem; }

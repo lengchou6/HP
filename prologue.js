@@ -8,7 +8,7 @@
     a: ['班车', '硬币', '年会', '试映'],
     b: ['钥匙', '雪站', '暖灯', '约定'],
   };
-  const defaultAnchors = {'a-try':'a-story', 'b-opening':'b-story'};
+  const defaultAnchors = {'a-try':'a-story', 'a-studio':'a-long', 'b-opening':'b-story'};
 
   function followLocation() {
     const fragment = location.hash.slice(1);
@@ -211,14 +211,6 @@
         if (choice.detail) button.append(element('span', 'choice-detail', choice.detail));
         return button;
       }));
-      if (world === 'a' && state.step === 'result') {
-        const continueLink = element('a','action workroom-next','带上试映收获，打开工房');
-        continueLink.href = '#a-long';
-        continueLink.addEventListener('click',() => {
-          document.dispatchEvent(new CustomEvent('hp-studio-start',{detail:{trace:state.trace,order:state.order}}));
-        });
-        actions.append(continueLink);
-      }
       if (focusTitle) title.focus({preventScroll: true});
     }
 
