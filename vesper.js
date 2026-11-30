@@ -1,9 +1,25 @@
 (() => {
   const storageKey = 'hp-vesper-work-orders-v1';
-  const bread = '第一单 · 面包房的取货单';
-  const laundry = '第二单 · 洗衣铺照常开门';
-  const book = '第三单 · 雨天书铺的取书窗';
-  const stages = {bread, laundry, book};
+  const stages = {
+    bread: {
+      label: '第一单 · 面包房的取货单',
+      source: 'assets/vesper-bakery-courtyard.webp',
+      alt: '面包房后院的取货托盘和纸鸟',
+      caption: '面包房后院 · 取货托盘',
+    },
+    laundry: {
+      label: '第二单 · 洗衣铺照常开门',
+      source: 'assets/vesper-laundry-airflow.webp',
+      alt: '洗衣铺开着门，挂起的湿衣被穿堂风带向衣架一侧',
+      caption: '洗衣铺 · 开门时的风路',
+    },
+    book: {
+      label: '第三单 · 雨天书铺的取书窗',
+      source: 'assets/vesper-bookshop-rain.webp',
+      alt: '雨水沿书铺门廊滴落，取书窗旁有一处有盖的木架',
+      caption: '雨天书铺 · 取书窗',
+    },
+  };
 
   const initialState = () => ({
     step: 'arrive',
@@ -27,8 +43,8 @@
     return {id, label, message};
   }
 
-  function scene(stage, title, text, actions = []) {
-    return {stage: stages[stage], title, text, actions};
+  function scene(order, title, text, actions = []) {
+    return {order, stage: stages[order].label, title, text, actions};
   }
 
   function prepare(state, count) {
@@ -303,9 +319,13 @@
     const choices = board.querySelector('[data-vesper-choices]');
     const reset = board.querySelector('[data-vesper-reset]');
     const fields = [...board.querySelectorAll('[data-vesper-value]')];
+    const orders = [...board.querySelectorAll('[data-vesper-order]')];
+    const sceneImage = board.querySelector('[data-vesper-scene-image]');
+    const sceneCaption = board.querySelector('[data-vesper-scene-caption]');
     const gala = document.getElementById('a-paper-bird');
     let state = initialState();
     let history = [];
+    let visibleOrder;
 
     try {
       const saved = restore(JSON.parse(window.localStorage.getItem(storageKey)));
@@ -326,6 +346,22 @@
 
     function render(moveFocus = false) {
       const current = getScene(state, gala?.dataset.completed === 'true');
+      if (current.order !== visibleOrder) {
+        visibleOrder = current.order;
+        board.dataset.order = visibleOrder;
+        const {source, alt, caption} = stages[visibleOrder];
+        if (sceneImage) {
+          sceneImage.alt = alt;
+          if (sceneImage.getAttribute('src') !== source) sceneImage.src = source;
+        }
+        if (sceneCaption) sceneCaption.textContent = caption;
+      }
+      orders.forEach((order, index) => {
+        if (order.dataset.vesperOrder === visibleOrder) order.setAttribute('aria-current', 'step');
+        else order.removeAttribute('aria-current');
+        if (index < state.record) order.dataset.complete = 'true';
+        else delete order.dataset.complete;
+      });
       stage.textContent = current.stage;
       title.textContent = current.title;
       text.textContent = current.text;
