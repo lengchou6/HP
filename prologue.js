@@ -25,7 +25,12 @@
       if (tab.dataset.worldTab === world) tab.setAttribute('aria-current','page');
       else tab.removeAttribute('aria-current');
     }
-    for (const chapter of chapters) chapter.href = '#' + world + '-' + chapter.dataset.chapter;
+    for (const chapter of chapters) {
+      chapter.href = '#' + world + '-' + chapter.dataset.chapter;
+      chapter.hidden = Boolean(chapter.dataset.onlyWorld && chapter.dataset.onlyWorld !== world);
+      const label = world === 'a' ? chapter.dataset.labelA : chapter.dataset.labelB;
+      if (label) chapter.textContent = label;
+    }
     document.querySelector('.brand').href = '#' + world;
     storySkip.href = '#' + world + '-story';
     if (target) requestAnimationFrame(() => target.scrollIntoView({block:'start'}));
@@ -110,6 +115,10 @@
     stage.append(art, copy);
     root.append(toolbar, stage);
 
+    const artFor = key => world === 'a'
+      ? 'assets/hp34-' + (key === 'a-projection' ? 'a-studio' : key) + '.webp'
+      : 'assets/hp33-' + key + '.webp';
+
     let playbackTimers = [];
 
     function stopPlayback() {
@@ -144,7 +153,7 @@
       function select(index) {
         const shot = storyboard[index];
         frame.dataset.variant = 'storyboard-' + shot.effect;
-        picture.src = 'assets/hp33-' + shot.art + '.webp';
+        picture.src = artFor(shot.art);
         picture.alt = '分镜概念 · ' + shot.label;
         intertitle.textContent = shot.label;
         intertitle.hidden = false;
@@ -173,7 +182,7 @@
       const shot = config.view(state);
       root.dataset.stage = String(shot.stage);
       frame.dataset.variant = shot.variant || '';
-      const src = 'assets/hp33-' + shot.art + '.webp';
+      const src = artFor(shot.art);
       if (picture.getAttribute('src') !== src) picture.src = src;
       picture.alt = shot.alt;
       caption.textContent = shot.storyboard ? '分镜预演 · 概念图及字幕' : shot.caption;
@@ -202,6 +211,14 @@
         if (choice.detail) button.append(element('span', 'choice-detail', choice.detail));
         return button;
       }));
+      if (world === 'a' && state.step === 'result') {
+        const continueLink = element('a','action workroom-next','带上试映收获，打开工房');
+        continueLink.href = '#a-long';
+        continueLink.addEventListener('click',() => {
+          document.dispatchEvent(new CustomEvent('hp-studio-start',{detail:{trace:state.trace,order:state.order}}));
+        });
+        actions.append(continueLink);
+      }
       if (focusTitle) title.focus({preventScroll: true});
     }
 
